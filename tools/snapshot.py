@@ -68,15 +68,18 @@ EXTRA = [("badges", "Значки", "Поточний значок і сім й�
 
 
 def sources():
-    """Returns {file: full page html}. Frozen files in versions/ win over rebuilding."""
-    out = {}
-    out["01-first-draft"] = inline_data((root / "src" / "index.backup-v1.html.txt").read_text(encoding="utf-8"))
-    out["02-order-form"] = inline_data((root / "src" / "archive" / "index-v2.html").read_text(encoding="utf-8"))
-    out["03-concepts"] = (root / "concepts.html").read_text(encoding="utf-8")
+    """Returns {file: function that rebuilds the page}. Only used for versions not yet saved in versions/;
+    the early ones were rebuilt once from working files that are not kept in the repository."""
+    read = lambda *parts: (root.joinpath(*parts)).read_text(encoding="utf-8")
+    out = {
+        "01-first-draft": lambda: inline_data(read("src", "index.backup-v1.html.txt")),
+        "02-order-form": lambda: inline_data(read("src", "archive", "index-v2.html")),
+        "03-concepts": lambda: read("concepts.html"),
+        "07-soft-top": lambda: build_home.build(True, git_show("33b4c4b:src/home.tpl")),
+        "badges": lambda: read("variants.html"),
+    }
     for k, n in (("a", "04-variant-a"), ("b", "05-variant-b"), ("c", "06-variant-c")):
-        out[n] = (root / ("site-%s.html" % k)).read_text(encoding="utf-8")
-    out["07-soft-top"] = build_home.build(True, git_show("ff75e80:src/home.tpl"))
-    out["badges"] = (root / "variants.html").read_text(encoding="utf-8")
+        out[n] = lambda k=k: read("site-%s.html" % k)
     return out
 
 
@@ -181,10 +184,10 @@ def main():
     pages = sources()
     names = {v[1]: "SOHO версія %d" % v[0] for v in VERSIONS}
     names["badges"] = "Значки SOHO"
-    for f, page in pages.items():
+    for f, make in pages.items():
         target = VER / (f + ".html")
         if not target.exists():
-            target.write_text(titled(page, names[f]), encoding="utf-8")
+            target.write_text(titled(make(), names[f]), encoding="utf-8")
     for f in list(names):
         target = VER / (f + ".html")
         if target.exists():

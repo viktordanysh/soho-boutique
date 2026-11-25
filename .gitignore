@@ -1,0 +1,24 @@
+# working files that are not part of the site
+.claude/
+__pycache__/
+publish/
+src/archive/
+src/site.tpl
+src/concepts.html
+src/variants.html
+site-*.html
+concepts.html
+variants.html
+tools/build.py
+tools/build_site.py
+tools/make_variants.py
+
+# images that the current page does not use
+assets/v-*.webp
+assets/b-double.webp
+assets/b-ring.webp
+assets/b-splash.webp
+assets/teddy*.jpg
+assets/rabbit.jpg
+assets/vests.jpg
+assets/soho-logo*.png

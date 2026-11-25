@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Версії SOHO</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0c0a07">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Forum&family=Jost:wght@300;400;500&display=swap">
+<style>
+/* Layout: one numbered row per version, newest first; each row says what it was and how it landed. */
+:root {
+  --ink: #0c0a07; --ink-2: #17130d; --bone: #f2eee6; --mute: #a39a88;
+  --gold: #cea854; --gold-hi: #f0d896; --hair: rgba(206, 168, 84, .24);
+  --yes: #b9d3a4; --no: #e8b3a0;
+  --f-display: "Forum", "Palatino Linotype", Palatino, Georgia, serif;
+  --f-body: "Jost", "Century Gothic", "Segoe UI", system-ui, sans-serif;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--ink); color: var(--bone); font: 400 1.0625rem/1.55 var(--f-body); -webkit-font-smoothing: antialiased; }
+h1, h2, p, ol, ul, dl, dd { margin: 0; padding: 0; }
+ol, ul { list-style: none; }
+.wrap { max-width: 860px; margin-inline: auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); padding-block: clamp(2rem, 6vw, 4rem); }
+.eyebrow { font-size: .76rem; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); }
+header { display: grid; gap: .8rem; margin-bottom: clamp(2rem, 5vw, 3rem); }
+h1 { font: 400 clamp(2.3rem, 7vw, 3.8rem)/1.02 var(--f-display); text-wrap: balance; }
+header p:last-child { color: var(--mute); max-width: 52ch; }
+.list > li { display: grid; grid-template-columns: 4.2rem minmax(0, 1fr); gap: .4rem 1rem; padding-block: 1.6rem; border-top: 1px solid var(--hair); }
+.num { font: 400 3.2rem/1 var(--f-display); color: var(--gold); font-variant-numeric: tabular-nums; }
+.body { display: grid; gap: .8rem; min-width: 0; }
+h2 { font: 400 1.9rem/1.1 var(--f-display); }
+h2 small { margin-left: .6em; padding: .25em .7em; border: 1px solid var(--gold); color: var(--gold-hi); font: 500 .62rem/1 var(--f-body); letter-spacing: .2em; text-transform: uppercase; vertical-align: middle; }
+.what { color: color-mix(in srgb, var(--bone) 84%, var(--mute)); max-width: 58ch; }
+.notes { display: grid; gap: .45rem; }
+.notes div { display: grid; grid-template-columns: 1.4rem minmax(0, 1fr); gap: .5rem; font-size: .96rem; }
+.notes dt { font-weight: 500; }
+.notes .yes dt { color: var(--yes); } .notes .no dt { color: var(--no); }
+.notes dd { color: var(--mute); }
+.open { justify-self: start; display: inline-flex; align-items: center; gap: .6em; padding: .95em 1.5em; background: var(--gold); color: var(--ink); font: 500 .76rem/1 var(--f-body); letter-spacing: .22em; text-transform: uppercase; text-decoration: none; }
+.open:hover { background: var(--gold-hi); }
+:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 3px; }
+.also { margin-top: 1rem; padding-top: 1.6rem; border-top: 1px solid var(--hair); display: grid; gap: .8rem; }
+@media (max-width: 520px) { .list > li { grid-template-columns: 2.6rem minmax(0, 1fr); } .num { font-size: 2.3rem; } h2 { font-size: 1.6rem; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <p class="eyebrow">SOHO boutique · історія роботи</p>
+    <h1>Усі версії сайту</h1>
+    <p>Кожна версія збережена й відкривається окремо. Знизу під кожною записано, що сподобалося і що ні. Найновіша зверху.</p>
+  </header>
+  <ol class="list" reversed>
+    <li>
+      <span class="num">8</span>
+      <div class="body">
+        <h2>Чернетка 4 <small>зараз</small></h2>
+        <p class="what">Круглий значок у шапці. Три фото самі змінюють речі. Золотий сніг над першим екраном.</p>
+        <dl class="notes"><div><dt>…</dt><dd>Відгуку ще немає.</dd></div></dl>
+        <a class="open" href="08-festive.html">Відкрити версію 8</a>
+      </div>
+    </li>
+    <li>
+      <span class="num">7</span>
+      <div class="body">
+        <h2>Чернетка 3</h2>
+        <p class="what">Повернувся ніжний верх. Малювання прибрано. Шуби в окремому розділі Winter season. Замовлення: розмір і готове повідомлення в Instagram.</p>
+        <dl class="notes"><div class="yes"><dt aria-label="Сподобалося">+</dt><dd>Анімація з фото. Напрямок загалом.</dd></div><div class="no"><dt aria-label="Не сподобалося">−</dt><dd>Велике SOHO на весь перший екран, бо SOHO вже є в шапці.</dd></div></dl>
+        <a class="open" href="07-soft-top.html">Відкрити версію 7</a>
+      </div>
+    </li>
+    <li>
+      <span class="num">6</span>
+      <div class="body">
+        <h2>Варіант В</h2>
+        <p class="what">Повний сайт: перший екран «Подіум», шуби під «Мазком», новинки у «Нічній вітрині».</p>
+        <dl class="notes"><div class="yes"><dt aria-label="Сподобалося">+</dt><dd>Фото, що змінюються.</dd></div><div class="no"><dt aria-label="Не сподобалося">−</dt><dd>Шуби надто на видноті й виглядають дешево.</dd></div></dl>
+        <a class="open" href="06-variant-c.html">Відкрити версію 6</a>
+      </div>
+    </li>
+    <li>
+      <span class="num">5</span>
+      <div class="body">
+        <h2>Варіант Б</h2>
+        <p class="what">Повний сайт: перший екран «Нічна вітрина», шуби на «Подіумі», новинки під «Мазком».</p>
+        <dl class="notes"><div class="yes"><dt aria-label="Сподобалося">+</dt><dd>Світло на фото.</dd></div><div class="no"><dt aria-label="Не сподобалося">−</dt><dd>Загалом грубіше, ніж перша чернетка.</dd></div></dl>
+        <a class="open" href="05-variant-b.html">Відкрити версію 5</a>
+      </div>
+    </li>
+    <li>
+      <span class="num">4</span>
+      <div class="body">
+        <h2>Варіант А</h2>
+        <p class="what">Повний сайт: перший екран «Мазок», шуби у «Нічній вітрині», новинки на «Подіумі».</p>
+        <dl class="notes"><div class="yes"><dt aria-label="Сподобалося">+</dt><dd>Перекат фото золотим мазком. Світло на фото. Золота рамка навколо екрана.</dd></div><div class="no"><dt aria-label="Не сподобалося">−</dt><dd>Малювати пальцем, щоб відкрити фото. Шуби з манекенами на видному місці.</dd></div></dl>
+        <a class="open" href="04-variant-a.html">Відкрити версію 4</a>
+      </div>
+    </li>
+    <li>
+      <span class="num">3</span>
+      <div class="body">
+        <h2>Три концепції</h2>
+        <p class="what">Три робочі екрани телефона: «Мазок», «Подіум», «Нічна вітрина».</p>
+        <dl class="notes"><div class="yes"><dt aria-label="Сподобалося">+</dt><dd>Усі три по-своєму. Найбільше світло, що йде за курсором.</dd></div><div class="no"><dt aria-label="Не сподобалося">−</dt><dd>Не видно, як це буде на цілому сайті.</dd></div></dl>
+        <a class="open" href="03-concepts.html">Відкрити версію 3</a>
+      </div>
+    </li>
+    <li>
+      <span class="num">2</span>
+      <div class="body">
+        <h2>Чернетка 2</h2>
+        <p class="what">Один магазин на Ринковій, 10. Кнопки «Замовити» і форма замовлення.</p>
+        <dl class="notes"><div class="yes"><dt aria-label="Сподобалося">+</dt><dd>Сайт загалом: «не слабо».</dd></div><div class="no"><dt aria-label="Не сподобалося">−</dt><dd>Бракує вау-ефекту, це просто колаж фото. Немає відео.</dd></div></dl>
+        <a class="open" href="02-order-form.html">Відкрити версію 2</a>
+      </div>
+    </li>
+    <li>
+      <span class="num">1</span>
+      <div class="body">
+        <h2>Чернетка 1</h2>
+        <p class="what">Перший сайт: мазок SOHO, три фото віялом, каталог із п’яти речей, два магазини.</p>
+        <dl class="notes"><div class="yes"><dt aria-label="Сподобалося">+</dt><dd>Загальний вигляд і кольори. Круглий значок унизу з анімацією.</dd></div><div class="no"><dt aria-label="Не сподобалося">−</dt><dd>Смуги мазка здалися надто квадратними.</dd></div></dl>
+        <a class="open" href="01-first-draft.html">Відкрити версію 1</a>
+      </div>
+    </li>
+  </ol>
+  <section class="also">
+    <p class="eyebrow">Окремо</p>
+    <div class="body"><h2>Значки</h2><p class="what">Поточний значок і сім його розвитків. Обрано № 1, «Більший».</p><a class="open" href="badges.html">Відкрити</a></div>
+  </section>
+</main>
+</body>
+</html>

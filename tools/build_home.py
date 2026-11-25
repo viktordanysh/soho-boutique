@@ -96,8 +96,8 @@ BLOCKS = {
 }
 
 
-def build(inline):
-    page = tpl.replace("{{IMAGES}}", images(inline))
+def build(inline, template=None):
+    page = (template or tpl).replace("{{IMAGES}}", images(inline))
     for k, v in BLOCKS.items():
         page = page.replace(k, v)
     return page

@@ -85,9 +85,8 @@ button { font: inherit; color: inherit; }
 
 /* ---------- header ---------- */
 .top { position: sticky; top: var(--rim); z-index: 20; background: color-mix(in srgb, var(--ink) 78%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid var(--hair); border-radius: 23px 23px 0 0; }
-.top__row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 62px; }
-.brand { display: inline-flex; align-items: baseline; gap: .7rem; text-decoration: none; }
-.brand__mark { padding: .22em .95em .2em 1.05em; background: var(--stroke) center / 100% 100% no-repeat; color: var(--ink); font: 400 1.25rem/1 var(--f-display); letter-spacing: .2em; }
+.top__row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 76px; }
+.brand { display: inline-flex; align-items: center; gap: .9rem; text-decoration: none; }
 .brand__sub { font-size: .7rem; letter-spacing: .32em; text-transform: uppercase; color: var(--gold); }
 .nav { display: flex; align-items: center; gap: clamp(1rem, 2.6vw, 2.2rem); }
 .nav a { font-size: .78rem; letter-spacing: .2em; text-transform: uppercase; text-decoration: none; color: var(--mute); transition: color .3s; }
@@ -97,29 +96,28 @@ button { font: inherit; color: inherit; }
 /* ---------- hero ---------- */
 .hero { position: relative; overflow: clip; }
 .hero::before { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 55% at 78% 38%, rgba(206, 168, 84, .13), transparent 70%), radial-gradient(40% 40% at 8% 90%, rgba(206, 168, 84, .07), transparent 70%); pointer-events: none; }
-.hero__grid { position: relative; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); align-items: center; gap: clamp(1.5rem, 4vw, 4rem); padding-block: clamp(2.5rem, 6vw, 5rem) clamp(2rem, 4vw, 3.5rem); }
+.hero__grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); align-items: center; gap: clamp(1.5rem, 4vw, 4rem); padding-block: clamp(2.5rem, 6vw, 5rem) clamp(2rem, 4vw, 3.5rem); }
 .hero__copy { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.6rem; min-width: 0; justify-items: start; }
-.mark { position: relative; width: 108%; margin-left: -7%; aspect-ratio: 1600 / 460; container-type: inline-size; }
-.mark__stroke { position: absolute; inset: 0; background: var(--stroke) center / 100% 100% no-repeat; -webkit-mask-image: linear-gradient(90deg, #000 calc(var(--paint) - 14%), transparent var(--paint)); mask-image: linear-gradient(90deg, #000 calc(var(--paint) - 14%), transparent var(--paint)); animation: paint 1.5s cubic-bezier(.65, .05, .2, 1) .2s both; }
-.mark__stroke::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 42%, rgba(255, 252, 235, .85) 50%, transparent 58%) 140% 0 / 300% 100% no-repeat; -webkit-mask: var(--stroke) center / 100% 100% no-repeat; mask: var(--stroke) center / 100% 100% no-repeat; mix-blend-mode: soft-light; animation: sheen 7s ease-in-out 2.4s infinite; }
-.mark__word { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding-left: .2em; padding-top: .04em; color: var(--ink); font: 400 17.5cqw/1 var(--f-display); letter-spacing: .2em; }
-.mark__word span { display: inline-block; animation: rise .8s var(--ease) both; animation-delay: calc(.85s + var(--i) * .09s); }
 @keyframes paint { from { --paint: 0%; } to { --paint: 114%; } }
 @keyframes sheen { 0%, 55% { background-position: 140% 0; } 100% { background-position: -40% 0; } }
-@keyframes rise { from { opacity: 0; transform: translateY(.3em); } }
-.lead { max-width: 30ch; font: 400 clamp(1.45rem, 2.5vw, 2rem)/1.25 var(--f-display); text-wrap: balance; }
-.sub { max-width: 44ch; color: var(--mute); margin-top: -.6rem; }
+.lead { max-width: 11ch; font: 400 clamp(3rem, 7.4vw, 5.4rem)/1.02 var(--f-display); letter-spacing: .005em; text-wrap: balance; }
+.sub { max-width: 44ch; color: var(--mute); }
 .actions { display: flex; flex-wrap: wrap; gap: .8rem; }
 
-.fan { position: relative; width: 100%; max-width: 560px; margin-inline: auto; aspect-ratio: 1 / 1.02; }
-.fan__card { position: absolute; width: 46%; left: var(--x); top: var(--y); z-index: var(--z, 1); transform: translate3d(calc(var(--mx, 0) * var(--d) * 1px), calc(var(--my, 0) * var(--d) * 1px), 0) rotate(var(--r)); transition: transform .6s ease-out; }
+.fan { position: relative; width: 100%; max-width: 600px; margin-inline: auto; aspect-ratio: 1 / 1.1; }
+.fan__card { position: absolute; width: 50%; left: var(--x); top: var(--y); z-index: var(--z, 1); transform: translate3d(calc(var(--mx, 0) * var(--d) * 1px), calc(var(--my, 0) * var(--d) * 1px), 0) rotate(var(--r)); transition: transform .6s ease-out; }
 .fan__deal { animation: deal 1.1s var(--ease) both; animation-delay: var(--t); }
-.fan__frame { overflow: hidden; background: var(--ink-2); box-shadow: 0 30px 60px -18px rgba(0, 0, 0, .85), 0 0 0 1px rgba(255, 255, 255, .06); outline: 1px solid var(--hair); outline-offset: 7px; animation: bob var(--bob, 7s) ease-in-out var(--t) infinite alternate; }
-.fan__frame i { display: block; width: 100%; aspect-ratio: 3 / 4; background: center / cover no-repeat; }
+.fan__frame { position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: var(--ink-2); box-shadow: 0 30px 60px -18px rgba(0, 0, 0, .85), 0 0 0 1px rgba(255, 255, 255, .06); outline: 1px solid var(--hair); outline-offset: 7px; animation: bob var(--bob, 7s) ease-in-out var(--t) infinite alternate; }
+.fan__frame i { position: absolute; inset: 0; background: center / cover no-repeat; }
+.fan__frame i.next { clip-path: inset(100% 0 0 0); }
+.fan__frame b { position: absolute; left: -15%; right: -15%; top: 100%; height: 22%; background: var(--stroke) center / 100% 100% no-repeat; }
+.fan__frame.go i.next { animation: rise-in 1.1s cubic-bezier(.6, .05, .25, 1) both; }
+.fan__frame.go b { animation: wipe 1.1s cubic-bezier(.6, .05, .25, 1); }
+.snow { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
 @keyframes deal { from { opacity: 0; transform: translateY(90px) rotate(calc(var(--r) * -1.4)); } }
 @keyframes bob { to { transform: translateY(-9px); } }
 
-.facts { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--hair); }
+.facts { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--hair); }
 .facts div { padding: 1.4rem 1.2rem 1.6rem 0; display: grid; gap: .35rem; align-content: start; }
 .facts div + div { padding-left: 1.4rem; border-left: 1px solid var(--hair); }
 .facts dt { font-size: .7rem; letter-spacing: .28em; text-transform: uppercase; color: var(--mute); }
@@ -225,6 +223,10 @@ button { font: inherit; color: inherit; }
 .badge__bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, rgba(255, 252, 235, .9) 50%, transparent 60%) 140% 0 / 300% 100% no-repeat; -webkit-mask: var(--stroke-big) center / 100% 100% no-repeat; mask: var(--stroke-big) center / 100% 100% no-repeat; mix-blend-mode: soft-light; animation: sheen 6s ease-in-out 1s infinite; }
 .badge__word { position: absolute; left: 0; right: 0; top: 39%; height: 20%; display: flex; align-items: center; justify-content: center; padding-left: .2em; color: var(--ink); font: 400 19cqw/1 var(--f-display); letter-spacing: .2em; z-index: 2; }
 .badge__sub { position: absolute; left: 0; right: 0; top: 74%; padding-left: .5em; text-align: center; font: 400 3.6cqw/1 var(--f-body); letter-spacing: .5em; text-transform: uppercase; color: var(--gold); z-index: 2; }
+.brand .badge--mini { width: 60px; margin: 0; flex: none; box-shadow: 0 0 0 1px rgba(240, 216, 150, .5), 0 0 18px rgba(206, 168, 84, .4); }
+.brand .badge--mini::before { inset: 5%; }
+.brand .badge--mini .badge__word { top: 40%; font-size: 21cqw; letter-spacing: .12em; padding-left: .12em; }
+.brand .badge--mini .badge__bg::after { animation-duration: 4.5s; animation-delay: 0s; }
 .stores__body { display: grid; gap: 1.6rem; min-width: 0; }
 .stores__body > p:not(.eyebrow) { color: var(--mute); max-width: 44ch; }
 .addr { border-block: 1px solid var(--hair); display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .4rem 1.5rem; padding-block: 1.25rem; }
@@ -280,8 +282,7 @@ button { font: inherit; color: inherit; }
 }
 @media (max-width: 899px) {
   .hero__grid { grid-template-columns: minmax(0, 1fr); }
-  .mark { width: 112%; margin-left: -6%; }
-  .fan { max-width: 440px; margin-top: .5rem; }
+    .fan { max-width: 440px; margin-top: .5rem; }
   .feat .stage { margin-inline: calc(var(--gl) * -1) calc(var(--gr) * -1); width: auto; }
   .stores__grid { grid-template-columns: minmax(0, 1fr); }
   .badge { width: min(74%, 300px); }
@@ -310,7 +311,7 @@ button { font: inherit; color: inherit; }
 
 <header class="top">
   <div class="wrap top__row">
-    <a class="brand" href="#top" aria-label="SOHO boutique, на початок"><span class="brand__mark">SOHO</span><span class="brand__sub">boutique</span></a>
+    <a class="brand" href="#top" aria-label="SOHO boutique, на початок"><span class="badge badge--mini" aria-hidden="true"><span class="badge__bg"></span><span class="badge__word">SOHO</span></span><span class="brand__sub">boutique</span></a>
     <nav class="nav" aria-label="Головна навігація">
       <a href="#collection">Колекція</a>
       <a href="#winter">Зима</a>
@@ -325,11 +326,7 @@ button { font: inherit; color: inherit; }
     <div class="wrap hero__grid">
       <div class="hero__copy">
         <p class="eyebrow">Boutique · Коломия</p>
-        <h1 class="mark" aria-label="SOHO boutique">
-          <span class="mark__stroke" aria-hidden="true"></span>
-          <span class="mark__word" aria-hidden="true"><span style="--i:0">S</span><span style="--i:1">O</span><span style="--i:2">H</span><span style="--i:3">O</span></span>
-        </h1>
-        <p class="lead">Сяй разом із SOHO.</p>
+        <h1 class="lead" data-reveal>Сяй разом <span class="u">із SOHO</span></h1>
         <p class="sub">Тренчі, костюми, сукні й корсети. Приміряйте в магазині в Коломиї або замовляйте з доставкою по всій Україні.</p>
         <div class="actions">
           <a class="btn btn--gold" href="#collection">Дивитися колекцію</a>
@@ -337,11 +334,12 @@ button { font: inherit; color: inherit; }
         </div>
       </div>
       <div class="fan" id="fan" aria-hidden="true">
-        <div class="fan__card" style="--x:1%;--y:15%;--r:-8deg;--d:10;--z:1"><div class="fan__deal" style="--t:.55s"><div class="fan__frame" style="--bob:8s"><i style="background-image:var(--i-suit-grey)"></i></div></div></div>
-        <div class="fan__card" style="--x:53%;--y:17%;--r:9deg;--d:16;--z:2"><div class="fan__deal" style="--t:.7s"><div class="fan__frame" style="--bob:6.5s"><i style="background-image:var(--i-jumpsuit)"></i></div></div></div>
-        <div class="fan__card" style="--x:27%;--y:2%;--r:1.5deg;--d:26;--z:3"><div class="fan__deal" style="--t:.85s"><div class="fan__frame" style="--bob:7.5s"><i style="background-image:var(--i-set-white)"></i></div></div></div>
+        <div class="fan__card" style="--x:-3%;--y:17%;--r:-8deg;--d:10;--z:1"><div class="fan__deal" style="--t:.55s"><div class="fan__frame" style="--bob:8s" data-imgs="suit-grey|center,suit-ash|45% 40%,trench2|55% 30%"><i style="background-image:var(--i-suit-grey);background-position:center"></i><i class="next"></i><b></b></div></div></div>
+        <div class="fan__card" style="--x:53%;--y:19%;--r:9deg;--d:16;--z:2"><div class="fan__deal" style="--t:.7s"><div class="fan__frame" style="--bob:6.5s" data-imgs="jumpsuit|center,dress-red|center,corset-white|center"><i style="background-image:var(--i-jumpsuit);background-position:center"></i><i class="next"></i><b></b></div></div></div>
+        <div class="fan__card" style="--x:25%;--y:1%;--r:1.5deg;--d:26;--z:3"><div class="fan__deal" style="--t:.85s"><div class="fan__frame" style="--bob:7.5s" data-imgs="set-white|center,trench1|50% 20%,set-black|50% 60%"><i style="background-image:var(--i-set-white);background-position:center"></i><i class="next"></i><b></b></div></div></div>
       </div>
     </div>
+    <canvas class="snow" id="snow" aria-hidden="true"></canvas>
     <dl class="facts wrap">
       <div><dt>Працюємо</dt><dd>9:00 – 20:30</dd></div>
       <div><dt>Магазин</dt><dd>Коломия, вул. Ринкова, 10</dd></div>
@@ -551,6 +549,52 @@ button { font: inherit; color: inherit; }
 
   [].forEach.call(document.querySelectorAll('[data-reels]'), initReels);
   [].forEach.call(document.querySelectorAll('[data-spot]'), initSpot);
+
+  /* hero cards: each one keeps changing looks, wiped in by the gold stroke */
+  [].forEach.call(document.querySelectorAll('.fan__frame[data-imgs]'), function (f, n) {
+    var list = f.getAttribute('data-imgs').split(',').map(function (v) { return v.split('|'); });
+    var cur = f.querySelector('i'), next = f.querySelector('i.next'), k = 0;
+    function paint(el, it) { el.style.backgroundImage = 'var(--i-' + it[0] + ')'; el.style.backgroundPosition = it[1]; }
+    function turn() {
+      if (!live(f)) return;
+      k = (k + 1) % list.length; paint(next, list[k]);
+      f.classList.remove('go'); void f.offsetWidth; f.classList.add('go');
+      setTimeout(function () { paint(cur, list[k]); f.classList.remove('go'); }, 1150);
+    }
+    watch(f);
+    if (!calm) setTimeout(function () { turn(); setInterval(turn, 5400); }, 2600 + n * 1800);
+  });
+
+  /* festive gold snowfall over the first screen */
+  (function () {
+    var cv = $('snow'), box = $('hero'); if (!cv || calm) return;
+    var ctx = cv.getContext('2d'), W = 0, H = 0, flakes = [], prev = 0;
+    function make() {
+      var kind = Math.random();
+      return { x: Math.random(), y: Math.random(), r: kind > .9 ? 4 + Math.random() * 6 : .7 + Math.random() * 1.9, v: 14 + Math.random() * 30, sw: 6 + Math.random() * 18,
+               ph: Math.random() * 6.28, a: kind > .9 ? .06 + Math.random() * .1 : .3 + Math.random() * .6, star: kind < .14, tw: 1.5 + Math.random() * 3 };
+    }
+    function size() {
+      var d = Math.min(2, window.devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight;
+      cv.width = Math.round(W * d); cv.height = Math.round(H * d); ctx.setTransform(d, 0, 0, d, 0, 0);
+      var n = Math.min(120, Math.round(W * H / 8500)); flakes = []; for (var i = 0; i < n; i++) flakes.push(make());
+    }
+    function frame(now) {
+      requestAnimationFrame(frame);
+      var dt = Math.min(.05, (now - prev) / 1000); prev = now;
+      if (!live(box)) return;
+      var t = now / 1000; ctx.clearRect(0, 0, W, H);
+      for (var i = 0; i < flakes.length; i++) {
+        var f = flakes[i]; f.y += f.v * dt / H; if (f.y > 1.03) { f.y = -.03; f.x = Math.random(); }
+        var x = f.x * W + Math.sin(t * .7 + f.ph) * f.sw, y = f.y * H, a = f.a * (f.star ? .45 + .55 * Math.sin(t * f.tw + f.ph) : 1);
+        if (a <= .02) continue;
+        ctx.fillStyle = ctx.strokeStyle = 'rgba(255,238,190,' + a.toFixed(3) + ')';
+        if (f.star) { var q = f.r * 3.2; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x - q, y); ctx.lineTo(x + q, y); ctx.moveTo(x, y - q); ctx.lineTo(x, y + q); ctx.stroke(); }
+        ctx.beginPath(); ctx.arc(x, y, f.r, 0, 6.283); ctx.fill();
+      }
+    }
+    watch(box); size(); window.addEventListener('resize', size); requestAnimationFrame(frame);
+  })();
 
   /* scroll reveal: elements slide into place, nothing is ever hidden */
   if (!calm && 'IntersectionObserver' in window) {

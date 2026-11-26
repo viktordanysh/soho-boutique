@@ -17,9 +17,9 @@
   --f-display: "Forum", "Palatino Linotype", Palatino, Georgia, serif;
   --f-body: "Jost", "Century Gothic", "Segoe UI", system-ui, sans-serif;
   --ease: cubic-bezier(.2, .7, .2, 1);
-  --w1: url("{{data:w-rack.jpg}}");
-  --w2: url("{{data:w-detail.jpg}}");
-  --w3: url("{{data:w-fur.jpg}}");
+  --w1: url("{{data:f-model-grey.jpg}}");
+  --w2: url("{{data:f-stripe.jpg}}");
+  --w3: url("{{data:f-model-brown.jpg}}");
   color-scheme: dark;
 }
 @property --melt { syntax: "<percentage>"; inherits: true; initial-value: 0%; }
@@ -122,7 +122,7 @@ h2 small { margin-left: .6em; padding: .25em .7em; border: 1px solid var(--gold)
   </header>
   <ol class="list">
     <li class="idea">
-      <div class="idea__head"><span class="idea__num">1</span><h2>Морозне скло <small>стоїть у версії 9</small></h2></div>
+      <div class="idea__head"><span class="idea__num">1</span><h2>Морозне скло <small>стоїть на сайті</small></h2></div>
       <div class="stage frost" data-fx="frost"><div class="frost__photo"></div><div class="frost__ice"><i></i></div><canvas aria-hidden="true"></canvas><div class="cap"><b data-name></b><span data-note></span></div></div>
       <p><b>Що видно:</b> фото за замерзлою шибкою. Скло відтає від середини, хутро проступає різко, падає сніг. Потім шибка знову береться інеєм і відкриває наступну річ.</p>
     </li>
@@ -146,9 +146,9 @@ h2 small { margin-left: .6em; padding: .25em .7em; border: 1px solid var(--gold)
 <script>
 (function () {
   var ITEMS = [
-    { img: 'var(--w1)', name: 'Хутряні жилети', note: 'натуральне хутро', tag: 'Жилети' },
-    { img: 'var(--w2)', name: 'Жилет у смужку', note: 'натуральне хутро, зблизька', tag: 'Смужка' },
-    { img: 'var(--w3)', name: 'Світлі й темні', note: 'кілька кольорів', tag: 'Кольори' }
+    { img: 'var(--w1)', name: 'Жилет з рукавами', note: 'натуральне хутро, графіт', tag: 'Графіт' },
+    { img: 'var(--w2)', name: 'Шуба у смужку', note: 'натуральне хутро', tag: 'Смужка' },
+    { img: 'var(--w3)', name: 'Жилет з рукавами', note: 'натуральне хутро, капучино', tag: 'Капучино' }
   ];
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var seen = new WeakMap();

@@ -43,9 +43,12 @@
   --i-trench2: url("assets/trench2.jpg");
   --i-corset-white: url("assets/corset-white.jpg");
   --i-body: url("assets/body.jpg");
-  --i-w-rack: url("assets/w-rack.jpg");
-  --i-w-detail: url("assets/w-detail.jpg");
-  --i-w-fur: url("assets/w-fur.jpg");
+  --i-f-model-brown: url("assets/f-model-brown.jpg");
+  --i-f-model-grey: url("assets/f-model-grey.jpg");
+  --i-f-stripe: url("assets/f-stripe.jpg");
+  --i-f-silver: url("assets/f-silver.jpg");
+  --i-f-beige: url("assets/f-beige.jpg");
+  --i-f-fox: url("assets/f-fox.jpg");
   --i-sw-black: url("assets/sw-black.jpg");
   --i-sw-blue: url("assets/sw-blue.jpg");
   --i-sw-green: url("assets/sw-green.jpg");
@@ -178,8 +181,10 @@ button { font: inherit; color: inherit; }
 .reels__word {
   position: absolute; left: 0; top: 30%; z-index: 2; white-space: nowrap;
   font: 400 31cqw/1 var(--f-display); letter-spacing: .04em; text-transform: uppercase;
-  color: transparent; -webkit-text-stroke: 1px var(--gold-hi); opacity: .9; translate: 100cqw 0;
+  color: rgba(240, 216, 150, .14); -webkit-text-stroke: .45cqw var(--gold-hi); translate: 100cqw 0;
+  text-shadow: 0 0 2.4cqw rgba(8, 7, 5, .6), 0 .3cqw .8cqw rgba(8, 7, 5, .55);
 }
+.reels__slide--light .reels__word { color: rgba(12, 10, 7, .34); text-shadow: 0 0 3cqw rgba(8, 7, 5, .7), 0 .3cqw .8cqw rgba(8, 7, 5, .6); }
 .reels__slide.on .reels__word { animation: pass 4.4s linear both; }
 @keyframes pass { from { translate: 100cqw 0; } to { translate: -290cqw 0; } }
 .reels__wipe { position: absolute; left: -15%; right: -15%; top: 100%; height: 22%; z-index: 5; background: var(--stroke) center / 100% 100% no-repeat; pointer-events: none; }
@@ -259,6 +264,11 @@ button { font: inherit; color: inherit; }
 .pricelist em { font: 400 1.35rem/1 var(--f-display); font-style: normal; color: var(--gold-hi); margin-left: auto; font-variant-numeric: tabular-nums; }
 
 .winter { border-top: 1px solid var(--hair); background: radial-gradient(70% 50% at 50% 0%, rgba(206, 168, 84, .08), transparent 70%); }
+.grid--furs { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: clamp(2.5rem, 6vw, 4.5rem); }
+.winter .card__media { background: var(--ink-2); }
+.winter .card__meta p, .winter .price--ask { color: var(--mute); }
+.winter .card:hover .card__media { box-shadow: 0 0 0 1px rgba(240, 216, 150, .45), 0 0 26px rgba(206, 168, 84, .3); }
+.winter__note { margin-top: 1.6rem; font-size: .92rem; color: var(--mute); }
 .sw { display: inline-flex; gap: .3rem; vertical-align: middle; }
 .sw i { width: 1.5rem; height: 1.5rem; border-radius: 50%; background: center / cover no-repeat; box-shadow: 0 0 0 1px var(--hair); }
 
@@ -411,7 +421,7 @@ button { font: inherit; color: inherit; }
 @media (max-width: 760px) {
   .nav a, .brand__sub, .nav .btn { display: none; }
   .top__row { justify-content: center; }
-  .grid, .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid, .grid--furs, .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tile { aspect-ratio: 1 / 1.12; }
   .card__meta h3 { font-size: 1.15rem; }
   .card__buy .btn { flex: 1 1 100%; }
@@ -451,8 +461,8 @@ button { font: inherit; color: inherit; }
         <div class="reels__slide"><div class="reels__img" style="background-image:var(--i-trench1);background-position:50% 20%"></div><span class="reels__word">Тренчі</span><div class="cap"><b>Тренч з екошкіри</b><span>чорний, на підкладці · 2280 грн</span><button class="buy" type="button" data-order="Тренч з екошкіри" data-price="2280 грн">Замовити</button></div></div>
         <div class="reels__slide"><div class="reels__img" style="background-image:var(--i-suit-ash);background-position:45% 40%"></div><span class="reels__word">Костюми</span><div class="cap"><b>Костюм-двійка</b><span>попіл або мокко, на флісі · 1480 грн</span><button class="buy" type="button" data-order="Костюм-двійка" data-price="1480 грн">Замовити</button></div></div>
         <div class="reels__slide"><div class="reels__img" style="background-image:var(--i-dress-red);background-position:center"></div><span class="reels__word">Сукні</span><div class="cap"><b>Сукня з трояндою</b><span>червона · 42–48 · 1480 грн</span><button class="buy" type="button" data-order="Сукня з трояндою" data-price="1480 грн">Замовити</button></div></div>
-        <div class="reels__slide"><div class="reels__img" style="background-image:var(--i-set-black);background-position:50% 60%"></div><span class="reels__word">Костюми</span><div class="cap"><b>Костюм-трійка</b><span>чорний · топ, худі та штани палаццо</span><button class="buy" type="button" data-order="Костюм-трійка" data-price="">Замовити</button></div></div>
-        <div class="reels__slide"><div class="reels__img" style="background-image:var(--i-corset-white);background-position:center"></div><span class="reels__word">Корсети</span><div class="cap"><b>Корсет з екошкіри</b><span>білий, пуш-ап · 1100 грн</span><button class="buy" type="button" data-order="Корсет з екошкіри" data-price="1100 грн">Замовити</button></div></div>
+        <div class="reels__slide reels__slide--light"><div class="reels__img" style="background-image:var(--i-f-model-brown);background-position:50% 18%"></div><span class="reels__word">Хутро</span><div class="cap"><b>Жилет з рукавами, капучино</b><span>натуральне хутро</span><button class="buy" type="button" data-order="Жилет з рукавами, капучино" data-price="">Замовити</button></div></div>
+        <div class="reels__slide reels__slide--light"><div class="reels__img" style="background-image:var(--i-corset-white);background-position:center"></div><span class="reels__word">Корсети</span><div class="cap"><b>Корсет з екошкіри</b><span>білий, пуш-ап · 1100 грн</span><button class="buy" type="button" data-order="Корсет з екошкіри" data-price="1100 грн">Замовити</button></div></div>
         <div class="reels__wipe"></div>
       </div>
     <div class="hero__intro">
@@ -489,7 +499,7 @@ button { font: inherit; color: inherit; }
       <a class="tile" href="#collection" data-cat="trench"><i style="background-image:var(--i-trench1);background-position:50% 20%"></i><span class="tile__text"><span class="tile__name">Тренчі</span><span class="tile__n">2 моделі</span></span></a>
       <a class="tile" href="#collection" data-cat="corsets"><i style="background-image:var(--i-corset-white);background-position:center"></i><span class="tile__text"><span class="tile__name">Корсети</span><span class="tile__n">1 модель</span></span></a>
       <a class="tile" href="#collection" data-cat="swim"><i style="background-image:var(--i-body);background-position:50% 70%"></i><span class="tile__text"><span class="tile__name">Купальники</span><span class="tile__n">1 модель</span></span></a>
-      <a class="tile tile--winter" href="#winter"><i style="background-image:var(--i-w-detail)"></i><span class="tile__text"><span class="tile__name">Хутро</span><span class="tile__n">Winter season</span></span></a>
+      <a class="tile tile--winter" href="#winter"><i style="background-image:var(--i-f-model-grey);background-position:50% 22%"></i><span class="tile__text"><span class="tile__name">Хутро</span><span class="tile__n">Winter season</span></span></a>
     </div>
   </section>
 
@@ -592,7 +602,7 @@ button { font: inherit; color: inherit; }
 
   <section class="feat wrap winter" id="winter">
     <div class="feat__grid">
-      <div class="stage frost" data-frost data-items="[{&quot;img&quot;: &quot;--i-w-rack&quot;, &quot;name&quot;: &quot;Хутряні жилети&quot;, &quot;note&quot;: &quot;натуральне хутро&quot;, &quot;price&quot;: &quot;&quot;, &quot;pos&quot;: &quot;center&quot;}, {&quot;img&quot;: &quot;--i-w-detail&quot;, &quot;name&quot;: &quot;Жилет у смужку&quot;, &quot;note&quot;: &quot;натуральне хутро, зблизька&quot;, &quot;price&quot;: &quot;&quot;, &quot;pos&quot;: &quot;center&quot;}, {&quot;img&quot;: &quot;--i-w-fur&quot;, &quot;name&quot;: &quot;Жилети, світлі й темні&quot;, &quot;note&quot;: &quot;кілька кольорів&quot;, &quot;price&quot;: &quot;&quot;, &quot;pos&quot;: &quot;center&quot;}]" aria-label="Зимовий розділ: торкніться, щоб побачити наступну річ">
+      <div class="stage frost" data-frost data-items="[{&quot;img&quot;: &quot;--i-f-model-grey&quot;, &quot;name&quot;: &quot;Жилет з рукавами, графіт&quot;, &quot;note&quot;: &quot;натуральне хутро&quot;, &quot;price&quot;: &quot;&quot;, &quot;pos&quot;: &quot;50% 22%&quot;}, {&quot;img&quot;: &quot;--i-f-stripe&quot;, &quot;name&quot;: &quot;Шуба у смужку&quot;, &quot;note&quot;: &quot;натуральне хутро&quot;, &quot;price&quot;: &quot;&quot;, &quot;pos&quot;: &quot;50% 30%&quot;}, {&quot;img&quot;: &quot;--i-f-model-brown&quot;, &quot;name&quot;: &quot;Жилет з рукавами, капучино&quot;, &quot;note&quot;: &quot;натуральне хутро&quot;, &quot;price&quot;: &quot;&quot;, &quot;pos&quot;: &quot;50% 18%&quot;}, {&quot;img&quot;: &quot;--i-f-silver&quot;, &quot;name&quot;: &quot;Куртка з хутром&quot;, &quot;note&quot;: &quot;сріблясте хутро, стьобані рукави&quot;, &quot;price&quot;: &quot;&quot;, &quot;pos&quot;: &quot;50% 35%&quot;}, {&quot;img&quot;: &quot;--i-f-beige&quot;, &quot;name&quot;: &quot;Хутряний бомбер&quot;, &quot;note&quot;: &quot;бежевий&quot;, &quot;price&quot;: &quot;&quot;, &quot;pos&quot;: &quot;center&quot;}]" aria-label="Зимовий розділ: торкніться, щоб побачити наступну річ">
         <div class="frost__photo"></div>
         <div class="frost__ice"><i></i></div>
         <canvas aria-hidden="true"></canvas>
@@ -601,14 +611,48 @@ button { font: inherit; color: inherit; }
       <div class="feat__text">
         <p class="eyebrow">Winter season</p>
         <h2 class="h2" data-reveal>Хутро, яке <span class="u">гріє</span></h2>
-        <p>Жилети з натурального хутра, шубки й тедді. Хутро треба відчути рукою, тому приходьте приміряти на Ринкову, 10. Або замовляйте, надішлемо в будь-яке місто.</p>
+        <p>Жилети з рукавами, шуби в смужку, півшубки й тедді. Хутро треба відчути рукою, тому приходьте приміряти на Ринкову, 10. Або замовляйте, надішлемо в будь-яке місто.</p>
         <ul class="pricelist">
-          <li data-reveal><div><strong>Хутряні жилети</strong><small>натуральне хутро, кілька кольорів</small></div><em>за запитом</em><button class="btn btn--gold btn--sm" type="button" data-order="Хутряний жилет" data-price="">Замовити</button></li>
+          <li data-reveal><div><strong>Хутряні жилети</strong><small>з рукавами й без, кілька кольорів</small></div><em>за запитом</em><button class="btn btn--gold btn--sm" type="button" data-order="Хутряний жилет" data-price="">Замовити</button></li>
+          <li data-reveal><div><strong>Шуби й півшубки</strong><small>натуральне хутро</small></div><em>за запитом</em><button class="btn btn--gold btn--sm" type="button" data-order="Шуба з натурального хутра" data-price="">Замовити</button></li>
           <li data-reveal><div><strong>Шубка з кролика</strong><small>натуральне хутро, чорна</small></div><em>2480 грн</em><button class="btn btn--gold btn--sm" type="button" data-order="Шубка з кролика" data-price="2480 грн">Замовити</button></li>
           <li data-reveal><div><strong>Шуба тедді</strong><small><span class="sw" aria-hidden="true"><i style="background-image:var(--i-sw-black)"></i><i style="background-image:var(--i-sw-blue)"></i><i style="background-image:var(--i-sw-green)"></i></span> чорна, блакитна, зелена</small></div><em>1980 грн</em><button class="btn btn--gold btn--sm" type="button" data-order="Шуба тедді" data-price="1980 грн">Замовити</button></li>
         </ul>
       </div>
     </div>
+    <div class="grid grid--furs">
+        <article class="card" data-reveal style="--delay:0.00s">
+          <button class="card__media" type="button" data-order="Жилет з рукавами, капучино" data-price="" aria-label="Замовити: Жилет з рукавами, капучино"><i style="background-image:var(--i-f-model-brown);background-position:50% 18%"></i></button>
+          <div class="card__meta"><h3><span>Жилет з рукавами, капучино</span></h3><p>натуральне хутро</p>
+            <div class="card__buy"><span class="price price--ask">Ціна за запитом</span><button class="btn btn--line btn--sm" type="button" data-order="Жилет з рукавами, капучино" data-price="">Замовити</button></div></div>
+        </article>
+        <article class="card" data-reveal style="--delay:0.07s">
+          <button class="card__media" type="button" data-order="Жилет з рукавами, графіт" data-price="" aria-label="Замовити: Жилет з рукавами, графіт"><i style="background-image:var(--i-f-model-grey);background-position:50% 22%"></i></button>
+          <div class="card__meta"><h3><span>Жилет з рукавами, графіт</span></h3><p>натуральне хутро</p>
+            <div class="card__buy"><span class="price price--ask">Ціна за запитом</span><button class="btn btn--line btn--sm" type="button" data-order="Жилет з рукавами, графіт" data-price="">Замовити</button></div></div>
+        </article>
+        <article class="card" data-reveal style="--delay:0.14s">
+          <button class="card__media" type="button" data-order="Шуба у смужку" data-price="" aria-label="Замовити: Шуба у смужку"><i style="background-image:var(--i-f-stripe);background-position:50% 30%"></i></button>
+          <div class="card__meta"><h3><span>Шуба у смужку</span></h3><p>натуральне хутро</p>
+            <div class="card__buy"><span class="price price--ask">Ціна за запитом</span><button class="btn btn--line btn--sm" type="button" data-order="Шуба у смужку" data-price="">Замовити</button></div></div>
+        </article>
+        <article class="card" data-reveal style="--delay:0.00s">
+          <button class="card__media" type="button" data-order="Куртка з хутром" data-price="" aria-label="Замовити: Куртка з хутром"><i style="background-image:var(--i-f-silver);background-position:50% 35%"></i></button>
+          <div class="card__meta"><h3><span>Куртка з хутром</span></h3><p>сріблясте хутро, стьобані рукави</p>
+            <div class="card__buy"><span class="price price--ask">Ціна за запитом</span><button class="btn btn--line btn--sm" type="button" data-order="Куртка з хутром" data-price="">Замовити</button></div></div>
+        </article>
+        <article class="card" data-reveal style="--delay:0.07s">
+          <button class="card__media" type="button" data-order="Хутряний бомбер" data-price="" aria-label="Замовити: Хутряний бомбер"><i style="background-image:var(--i-f-beige);background-position:center"></i></button>
+          <div class="card__meta"><h3><span>Хутряний бомбер</span></h3><p>бежевий</p>
+            <div class="card__buy"><span class="price price--ask">Ціна за запитом</span><button class="btn btn--line btn--sm" type="button" data-order="Хутряний бомбер" data-price="">Замовити</button></div></div>
+        </article>
+        <article class="card" data-reveal style="--delay:0.14s">
+          <button class="card__media" type="button" data-order="Півшубок" data-price="" aria-label="Замовити: Півшубок"><i style="background-image:var(--i-f-fox);background-position:center"></i></button>
+          <div class="card__meta"><h3><span>Півшубок</span></h3><p>натуральне хутро, коричневий</p>
+            <div class="card__buy"><span class="price price--ask">Ціна за запитом</span><button class="btn btn--line btn--sm" type="button" data-order="Півшубок" data-price="">Замовити</button></div></div>
+        </article>
+    </div>
+    <p class="winter__note">Моделі хутра змінюються щосезону. Напишіть нам, і ми підкажемо, що є зараз і скільки коштує.</p>
   </section>
 
   <section class="section wrap" id="stores">

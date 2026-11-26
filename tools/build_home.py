@@ -33,10 +33,14 @@ ITEMS = {
     "trench2": ("trench2.jpg", "Тренч з поясом", "екошкіра, чорний", "1980 грн", "55% 30%", "trench"),
     "corset-white": ("corset-white.jpg", "Корсет з екошкіри", "білий, пуш-ап", "1100 грн", "center", "corsets"),
     "body": ("body.jpg", "Суцільний купальник", "чорний", "800 грн", "50% 70%", "swim"),
-    "w-rack": ("w-rack.jpg", "Хутряні жилети", "натуральне хутро", "", "center", "winter"),
-    "w-detail": ("w-detail.jpg", "Жилет у смужку", "натуральне хутро, зблизька", "", "center", "winter"),
-    "w-fur": ("w-fur.jpg", "Жилети, світлі й темні", "кілька кольорів", "", "center", "winter"),
+    "f-model-brown": ("f-model-brown.jpg", "Жилет з рукавами, капучино", "натуральне хутро", "", "50% 18%", "winter"),
+    "f-model-grey": ("f-model-grey.jpg", "Жилет з рукавами, графіт", "натуральне хутро", "", "50% 22%", "winter"),
+    "f-stripe": ("f-stripe.jpg", "Шуба у смужку", "натуральне хутро", "", "50% 30%", "winter"),
+    "f-silver": ("f-silver.jpg", "Куртка з хутром", "сріблясте хутро, стьобані рукави", "", "50% 35%", "winter"),
+    "f-beige": ("f-beige.jpg", "Хутряний бомбер", "бежевий", "", "center", "winter"),
+    "f-fox": ("f-fox.jpg", "Півшубок", "натуральне хутро, коричневий", "", "center", "winter"),
 }
+LIGHT = {"corset-white", "f-model-brown"}  # photos so pale that the gold word needs a darker body
 EXTRA = {"sw-black": "sw-black.jpg", "sw-blue": "sw-blue.jpg", "sw-green": "sw-green.jpg"}
 MIME = {".webp": "image/webp", ".jpg": "image/jpeg", ".png": "image/png"}
 
@@ -78,8 +82,8 @@ def reels(keys):
         f, name, note, price, pos, cat = ITEMS[k]
         line = note + (" · " + price if price else "")
         slides += '''
-        <div class="reels__slide"><div class="reels__img" style="background-image:var(--i-%s);background-position:%s"></div><span class="reels__word">%s</span><div class="cap"><b>%s</b><span>%s</span><button class="buy" type="button" data-order="%s" data-price="%s">Замовити</button></div></div>''' % (
-            k, pos, CATS[cat][0], e(name), e(line), e(name), e(price))
+        <div class="reels__slide%s"><div class="reels__img" style="background-image:var(--i-%s);background-position:%s"></div><span class="reels__word">%s</span><div class="cap"><b>%s</b><span>%s</span><button class="buy" type="button" data-order="%s" data-price="%s">Замовити</button></div></div>''' % (
+            " reels__slide--light" if k in LIGHT else "", k, pos, CATS[cat][0] if cat in CATS else "Хутро", e(name), e(line), e(name), e(price))
     return '''      <div class="stage reels" data-reels aria-label="Нові надходження: торкніться, щоб гортати">
         <div class="reels__bars"></div>%s
         <div class="reels__wipe"></div>
@@ -108,7 +112,7 @@ def frost(keys):
 def tiles():
     out = ['      <a class="tile" href="#collection" data-cat="%s"><i style="background-image:var(--i-%s);background-position:%s"></i><span class="tile__text"><span class="tile__name">%s</span><span class="tile__n">%s</span></span></a>'
            % (c, pic, ITEMS[pic][4], name, models(len(in_cat(c)))) for c, (name, pic) in CATS.items()]
-    out.append('      <a class="tile tile--winter" href="#winter"><i style="background-image:var(--i-w-detail)"></i><span class="tile__text"><span class="tile__name">Хутро</span><span class="tile__n">Winter season</span></span></a>')
+    out.append('      <a class="tile tile--winter" href="#winter"><i style="background-image:var(--i-f-model-grey);background-position:50% 22%"></i><span class="tile__text"><span class="tile__name">Хутро</span><span class="tile__n">Winter season</span></span></a>')
     return "\n".join(out)
 
 
@@ -117,6 +121,18 @@ def chips():
     out = ['        <button class="chip on" type="button" data-filter="all" aria-pressed="true">Усе <small>%d</small></button>' % total]
     out += ['        <button class="chip" type="button" data-filter="%s" aria-pressed="false">%s <small>%d</small></button>' % (c, name, len(in_cat(c))) for c, (name, pic) in CATS.items()]
     out.append('        <a class="chip chip--link" href="#winter">Хутро ↓</a>')
+    return "\n".join(out)
+
+
+def furs(keys):
+    out = []
+    for n, k in enumerate(keys):
+        f, name, note, price, pos, cat = ITEMS[k]
+        out.append("""        <article class="card" data-reveal style="--delay:%.2fs">
+          <button class="card__media" type="button" data-order="%s" data-price="" aria-label="Замовити: %s"><i style="background-image:var(--i-%s);background-position:%s"></i></button>
+          <div class="card__meta"><h3><span>%s</span></h3><p>%s</p>
+            <div class="card__buy"><span class="price price--ask">Ціна за запитом</span><button class="btn btn--line btn--sm" type="button" data-order="%s" data-price="">Замовити</button></div></div>
+        </article>""" % ((n % 3) * .07, e(name), e(name), k, pos, e(name), e(note), e(name)))
     return "\n".join(out)
 
 
@@ -136,9 +152,10 @@ def catalog():
 
 
 BLOCKS = {
-    "{{STAGE_HERO}}": reels(["trench1", "suit-ash", "dress-red", "set-black", "corset-white"]),
+    "{{STAGE_HERO}}": reels(["trench1", "suit-ash", "dress-red", "f-model-brown", "corset-white"]),
     "{{STAGE_NEW}}": spot(["trench2", "suit-ash", "corset-white", "body"]),
-    "{{STAGE_WINTER}}": frost(["w-rack", "w-detail", "w-fur"]),
+    "{{STAGE_WINTER}}": frost(["f-model-grey", "f-stripe", "f-model-brown", "f-silver", "f-beige"]),
+    "{{FURS}}": furs(["f-model-brown", "f-model-grey", "f-stripe", "f-silver", "f-beige", "f-fox"]),
     "{{TILES}}": tiles(),
     "{{CHIPS}}": chips(),
     "{{CATALOG}}": catalog(),

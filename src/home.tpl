@@ -161,8 +161,10 @@ button { font: inherit; color: inherit; }
 .reels__word {
   position: absolute; left: 0; top: 30%; z-index: 2; white-space: nowrap;
   font: 400 31cqw/1 var(--f-display); letter-spacing: .04em; text-transform: uppercase;
-  color: transparent; -webkit-text-stroke: 1px var(--gold-hi); opacity: .9; translate: 100cqw 0;
+  color: rgba(240, 216, 150, .14); -webkit-text-stroke: .45cqw var(--gold-hi); translate: 100cqw 0;
+  text-shadow: 0 0 2.4cqw rgba(8, 7, 5, .6), 0 .3cqw .8cqw rgba(8, 7, 5, .55);
 }
+.reels__slide--light .reels__word { color: rgba(12, 10, 7, .34); text-shadow: 0 0 3cqw rgba(8, 7, 5, .7), 0 .3cqw .8cqw rgba(8, 7, 5, .6); }
 .reels__slide.on .reels__word { animation: pass 4.4s linear both; }
 @keyframes pass { from { translate: 100cqw 0; } to { translate: -290cqw 0; } }
 .reels__wipe { position: absolute; left: -15%; right: -15%; top: 100%; height: 22%; z-index: 5; background: var(--stroke) center / 100% 100% no-repeat; pointer-events: none; }
@@ -242,6 +244,11 @@ button { font: inherit; color: inherit; }
 .pricelist em { font: 400 1.35rem/1 var(--f-display); font-style: normal; color: var(--gold-hi); margin-left: auto; font-variant-numeric: tabular-nums; }
 
 .winter { border-top: 1px solid var(--hair); background: radial-gradient(70% 50% at 50% 0%, rgba(206, 168, 84, .08), transparent 70%); }
+.grid--furs { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: clamp(2.5rem, 6vw, 4.5rem); }
+.winter .card__media { background: var(--ink-2); }
+.winter .card__meta p, .winter .price--ask { color: var(--mute); }
+.winter .card:hover .card__media { box-shadow: 0 0 0 1px rgba(240, 216, 150, .45), 0 0 26px rgba(206, 168, 84, .3); }
+.winter__note { margin-top: 1.6rem; font-size: .92rem; color: var(--mute); }
 .sw { display: inline-flex; gap: .3rem; vertical-align: middle; }
 .sw i { width: 1.5rem; height: 1.5rem; border-radius: 50%; background: center / cover no-repeat; box-shadow: 0 0 0 1px var(--hair); }
 
@@ -394,7 +401,7 @@ button { font: inherit; color: inherit; }
 @media (max-width: 760px) {
   .nav a, .brand__sub, .nav .btn { display: none; }
   .top__row { justify-content: center; }
-  .grid, .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid, .grid--furs, .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tile { aspect-ratio: 1 / 1.12; }
   .card__meta h3 { font-size: 1.15rem; }
   .card__buy .btn { flex: 1 1 100%; }
@@ -506,14 +513,19 @@ button { font: inherit; color: inherit; }
       <div class="feat__text">
         <p class="eyebrow">Winter season</p>
         <h2 class="h2" data-reveal>Хутро, яке <span class="u">гріє</span></h2>
-        <p>Жилети з натурального хутра, шубки й тедді. Хутро треба відчути рукою, тому приходьте приміряти на Ринкову, 10. Або замовляйте, надішлемо в будь-яке місто.</p>
+        <p>Жилети з рукавами, шуби в смужку, півшубки й тедді. Хутро треба відчути рукою, тому приходьте приміряти на Ринкову, 10. Або замовляйте, надішлемо в будь-яке місто.</p>
         <ul class="pricelist">
-          <li data-reveal><div><strong>Хутряні жилети</strong><small>натуральне хутро, кілька кольорів</small></div><em>за запитом</em><button class="btn btn--gold btn--sm" type="button" data-order="Хутряний жилет" data-price="">Замовити</button></li>
+          <li data-reveal><div><strong>Хутряні жилети</strong><small>з рукавами й без, кілька кольорів</small></div><em>за запитом</em><button class="btn btn--gold btn--sm" type="button" data-order="Хутряний жилет" data-price="">Замовити</button></li>
+          <li data-reveal><div><strong>Шуби й півшубки</strong><small>натуральне хутро</small></div><em>за запитом</em><button class="btn btn--gold btn--sm" type="button" data-order="Шуба з натурального хутра" data-price="">Замовити</button></li>
           <li data-reveal><div><strong>Шубка з кролика</strong><small>натуральне хутро, чорна</small></div><em>2480 грн</em><button class="btn btn--gold btn--sm" type="button" data-order="Шубка з кролика" data-price="2480 грн">Замовити</button></li>
           <li data-reveal><div><strong>Шуба тедді</strong><small><span class="sw" aria-hidden="true"><i style="background-image:var(--i-sw-black)"></i><i style="background-image:var(--i-sw-blue)"></i><i style="background-image:var(--i-sw-green)"></i></span> чорна, блакитна, зелена</small></div><em>1980 грн</em><button class="btn btn--gold btn--sm" type="button" data-order="Шуба тедді" data-price="1980 грн">Замовити</button></li>
         </ul>
       </div>
     </div>
+    <div class="grid grid--furs">
+{{FURS}}
+    </div>
+    <p class="winter__note">Моделі хутра змінюються щосезону. Напишіть нам, і ми підкажемо, що є зараз і скільки коштує.</p>
   </section>
 
   <section class="section wrap" id="stores">

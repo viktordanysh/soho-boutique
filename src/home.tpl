@@ -84,6 +84,10 @@ button { font: inherit; color: inherit; }
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
   animation: travel 9s linear infinite;
 }
+/* nothing scrolls into view outside the frame: solid bands fill the status-bar zone above it and the home-bar zone below */
+body::before, body::after { content: ""; position: fixed; left: 0; right: 0; z-index: 59; background: var(--ink); pointer-events: none; }
+body::before { top: 0; height: var(--rt); }
+body::after { bottom: 0; height: var(--rb); }
 @keyframes breathe { from { filter: brightness(.85); } to { filter: brightness(1.2); } }
 @keyframes travel { to { --turn: 360deg; } }
 

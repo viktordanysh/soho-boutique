@@ -58,13 +58,19 @@ VERSIONS = [
     (5, "05-variant-b", "Варіант Б", "Повний сайт: перший екран «Нічна вітрина», шуби на «Подіумі», новинки під «Мазком».",
      "Світло на фото.", "Загалом грубіше, ніж перша чернетка."),
     (6, "06-variant-c", "Варіант В", "Повний сайт: перший екран «Подіум», шуби під «Мазком», новинки у «Нічній вітрині».",
-     "Фото, що змінюються.", "Шуби надто на видноті й виглядають дешево."),
+     "Найбільше сподобався з усіх: золоте SOHO по центру вгорі, сайт одразу починається з анімації.",
+     "У розділі шуб треба водити пальцем. Фото шубки з кролика. Шуби надто на видноті."),
     (7, "07-soft-top", "Чернетка 3", "Повернувся ніжний верх. Малювання прибрано. Шуби в окремому розділі Winter season. Замовлення: розмір і готове повідомлення в Instagram.",
      "Анімація з фото. Напрямок загалом.", "Велике SOHO на весь перший екран, бо SOHO вже є в шапці."),
     (8, "08-festive", "Чернетка 4", "Круглий значок у шапці. Три фото самі змінюють речі. Золотий сніг над першим екраном.",
      "", ""),
+    (9, "09-sections", "Чернетка 5", "Основа — Варіант В. Розділи: костюми, сукні, тренчі, корсети, купальники, хутро. Замість «проведіть пальцем» морозне скло. Замовлення: розмір і готове повідомлення в Instagram.",
+     "", ""),
 ]
-EXTRA = [("badges", "Значки", "Поточний значок і сім його розвитків. Обрано № 1, «Більший».")]
+EXTRA = [
+    ("winter-fx", "Зимова анімація", "Чотири живі варіанти для зимового розділу замість «проведіть пальцем»."),
+    ("badges", "Значки", "Поточний значок і сім його розвитків. Обрано № 1, «Більший»."),
+]
 
 
 def sources():
@@ -77,6 +83,7 @@ def sources():
         "03-concepts": lambda: read("concepts.html"),
         "07-soft-top": lambda: build_home.build(True, git_show("33b4c4b:src/home.tpl")),
         "badges": lambda: read("variants.html"),
+        "winter-fx": lambda: read("winter-fx.html"),
     }
     for k, n in (("a", "04-variant-a"), ("b", "05-variant-b"), ("c", "06-variant-c")):
         out[n] = lambda k=k: read("site-%s.html" % k)
@@ -184,6 +191,7 @@ def main():
     pages = sources()
     names = {v[1]: "SOHO версія %d" % v[0] for v in VERSIONS}
     names["badges"] = "Значки SOHO"
+    names["winter-fx"] = "Зимова анімація SOHO"
     for f, make in pages.items():
         target = VER / (f + ".html")
         if not target.exists():
@@ -197,7 +205,7 @@ def main():
     links = VER / "links.json"
     if links.exists():
         urls = json.loads(links.read_text(encoding="utf-8"))
-        (PUB / "v-index.html").write_text(for_publish(hub(lambda f: urls[f])), encoding="utf-8")
+        (PUB / "v-index.html").write_text(for_publish(hub(lambda f: urls.get(f, f + ".html"))), encoding="utf-8")
         print("publish/v-index.html written")
 
 

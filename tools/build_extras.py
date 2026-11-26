@@ -1,0 +1,95 @@
+"""Builds the two working pages that sit beside the site.
+
+Run from the project root:  python tools/build_extras.py
+
+Outputs
+  winter-fx.html, publish/soho-winter.html   four live ideas for the winter block (src/winter.tpl)
+  photos.html, publish/soho-photos.html      numbered photos to choose from (src/photos.tpl)
+"""
+import base64, html, pathlib, re
+
+root = pathlib.Path(__file__).resolve().parent.parent
+MIME = {".webp": "image/webp", ".jpg": "image/jpeg", ".png": "image/png"}
+e = lambda s: html.escape(s, quote=True)
+
+
+def data_uri(name):
+    f = root / "assets" / name
+    return "data:%s;base64,%s" % (MIME[f.suffix], base64.b64encode(f.read_bytes()).decode())
+
+
+def inline(text):
+    return re.sub(r"\{\{data:([^}]+)\}\}", lambda m: data_uri(m.group(1)), text)
+
+
+def for_publish(page):
+    for pat in (r"<!doctype html>\s*", r"<html[^>]*>\s*", r"</html>\s*", r"<head>\s*", r"</head>\s*", r"<body>\s*", r"</body>\s*",
+                r'<meta charset="utf-8">\s*', r'<meta name="viewport"[^>]*>\s*'):
+        page = re.sub(pat, "", page, count=1, flags=re.I)
+    return '<meta name="claude:viewport-fit-sides" content="cover">\n' + page
+
+
+def write(name, pub, page):
+    (root / name).write_text(page, encoding="utf-8")
+    (root / "publish").mkdir(exist_ok=True)
+    (root / "publish" / pub).write_text(for_publish(page), encoding="utf-8")
+    print(name, round(len(page.encode()) / 1024), "KB")
+
+
+# group -> [(file, name, where it came from, my remark, verdict: "" | "ok" | "warn")]
+PHOTOS = [
+    ("Костюми", [
+        ("suit-ash.jpg", "Костюм-двійка, попіл", "Instagram", "Гарне світло, видно крій.", "ok"),
+        ("set-black.jpg", "Костюм-трійка, чорний", "ваш скріншот", "Інтер’єр дорогий, річ читається.", "ok"),
+        ("suit-grey.jpg", "Спортивний костюм", "ваш скріншот", "Живий рух, але штани видно лише ззаду.", ""),
+        ("set-white.jpg", "Комплект з воланами", "ваш скріншот", "Гарний контраст білого.", "ok"),
+        ("jumpsuit.jpg", "Комбінезон на бретелях", "ваш скріншот", "Вид ззаду, обличчя не видно.", ""),
+    ]),
+    ("Сукні", [
+        ("dress-red.jpg", "Сукня з трояндою", "Instagram", "Яскрава, тримає погляд.", "ok"),
+        ("pick-prada.jpg", "Чорна сукня з білим воланом", "Instagram", "У кадрі вивіска чужого бренду. Можна обрізати тісніше.", "warn"),
+    ]),
+    ("Тренчі", [
+        ("trench1.jpg", "Тренч з екошкіри", "Instagram", "Найсильніше фото з усіх.", "ok"),
+        ("trench2.jpg", "Тренч з поясом", "Instagram", "Студія, річ на весь зріст.", "ok"),
+    ]),
+    ("Корсети", [
+        ("corset-white.jpg", "Корсет білий", "Instagram", "На вішаку, чисто й охайно.", "ok"),
+        ("pick-beads.jpg", "Корсет з намистинами", "Instagram", "Видно фактуру. Кадр дуже близький.", ""),
+        ("pick-moon.jpg", "Корсет чорний", "Instagram", "Зверху чужий водяний знак. Не раджу.", "warn"),
+    ]),
+    ("Купальники", [
+        ("body.jpg", "Суцільний купальник", "ваш скріншот", "Єдине фото в розділі.", ""),
+    ]),
+    ("Шуби й хутро", [
+        ("w-rack.jpg", "Хутряні жилети на вішаках", "Instagram, оброблене", "Виглядає дорого.", "ok"),
+        ("w-detail.jpg", "Хутро зблизька", "вирізано з попереднього", "Для фону або анімації.", "ok"),
+        ("w-fur.jpg", "Жилети, світлі й темні", "Instagram, оброблене", "Те саме фото, інший кадр.", ""),
+        ("rabbit.jpg", "Шубка з кролика", "Instagram", "Це те фото, що вам не сподобалося.", "warn"),
+        ("teddy.jpg", "Шуба тедді на манекені", "Instagram", "Видно торговий зал. Виглядає дешево.", "warn"),
+        ("teddy-wide.jpg", "Тедді, три кольори", "Instagram", "Колаж із залу, той самий недолік.", "warn"),
+    ]),
+]
+
+
+def photo_cards():
+    out, n = [], 0
+    for group, rows in PHOTOS:
+        cards = []
+        for f, name, src, remark, verdict in rows:
+            n += 1
+            mark = {"ok": '<em class="ok">раджу</em>', "warn": '<em class="warn">є зауваження</em>', "": ""}[verdict]
+            cards.append('''      <li><button class="ph" type="button" data-n="%d" aria-pressed="false" aria-label="Фото %d: %s">
+        <span class="ph__img"><img src="%s" alt="" loading="lazy"><b class="ph__n">%d</b><i class="ph__state" aria-hidden="true"></i></span>
+        <span class="ph__name">%s %s</span><span class="ph__src">%s</span><span class="ph__note">%s</span>
+      </button></li>''' % (n, n, e(name), data_uri(f), n, e(name), mark, e(src), e(remark)))
+        out.append('  <section class="group">\n    <h2>%s <small>%d</small></h2>\n    <ul class="grid">\n%s\n    </ul>\n  </section>' % (e(group), len(rows), "\n".join(cards)))
+    return "\n".join(out), n
+
+
+if __name__ == "__main__":
+    write("winter-fx.html", "soho-winter.html", inline((root / "src" / "winter.tpl").read_text(encoding="utf-8")))
+    picker = root / "src" / "photos.tpl"  # a working page, kept out of the repository together with its photos
+    if picker.exists():
+        cards, total = photo_cards()
+        write("photos.html", "soho-photos.html", picker.read_text(encoding="utf-8").replace("{{CARDS}}", cards).replace("{{TOTAL}}", str(total)))

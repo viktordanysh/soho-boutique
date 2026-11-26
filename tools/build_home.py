@@ -46,7 +46,7 @@ ITEMS = {
     "f-beige": ("f-beige.jpg", "Хутряний бомбер", "бежевий", "", "center", "winter"),
     "f-fox": ("f-fox.jpg", "Півшубок", "натуральне хутро, коричневий", "", "center", "winter"),
 }
-LIGHT = {"corset-white", "corset-mesh", "f-model-brown", "set-black", "dress-black"}  # photos so pale that the gold word needs a darker body
+LIGHT = {"corset-white", "corset-mesh", "f-model-brown", "set-black", "dress-black", "bodysuit"}  # photos so pale that the gold word needs a darker body
 WORDS = {"trench1": "Тренчі", "trench2": "Тренчі", "jacket": "Куртки", "body": "Купальники", "bodysuit": "Боді"}  # runway word when it differs from the section name
 EXTRA = {"sw-black": "sw-black.jpg", "sw-blue": "sw-blue.jpg", "sw-green": "sw-green.jpg"}
 MIME = {".webp": "image/webp", ".jpg": "image/jpeg", ".png": "image/png"}
@@ -163,7 +163,7 @@ def catalog():
 
 
 BLOCKS = {
-    "{{STAGE_HERO}}": reels(["trench1", "set-black", "dress-black", "f-model-brown", "suit-grey", "corset-mesh"]),
+    "{{STAGE_HERO}}": reels(["trench1", "set-black", "bodysuit", "f-model-brown", "dress-black", "corset-mesh"]),
     "{{STAGE_NEW}}": spot(["jacket", "dress-white", "bodysuit", "dress-green"]),
     "{{STAGE_WINTER}}": trip(["f-model-grey", "f-stripe", "f-model-brown", "f-silver"]),
     "{{FURS}}": furs(["f-model-brown", "f-model-grey", "f-stripe", "f-silver", "f-beige", "f-fox"]),

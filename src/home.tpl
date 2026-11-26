@@ -29,10 +29,7 @@
   --f-body: "Jost", "Century Gothic", "Segoe UI", system-ui, sans-serif;
   --ease: cubic-bezier(.2, .7, .2, 1);
   --rim: 7px;
-  --rt: max(var(--rim), env(safe-area-inset-top, 0px));
-  --rr: max(var(--rim), env(safe-area-inset-right, 0px));
-  --rb: max(var(--rim), env(safe-area-inset-bottom, 0px));
-  --rl: max(var(--rim), env(safe-area-inset-left, 0px));
+  --st: env(safe-area-inset-top, 0px);
   --fr: 24px;
   --gl: max(20px, env(safe-area-inset-left, 0px));
   --gr: max(20px, env(safe-area-inset-right, 0px));
@@ -44,10 +41,10 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-[id] { scroll-margin-top: calc(68px + var(--rt)); }
+[id] { scroll-margin-top: calc(68px + var(--rim) + var(--st)); }
 body {
   margin: 0;
-  padding: var(--rt) var(--rim) var(--rb);
+  padding: var(--rim);
   background: var(--ink);
   color: var(--bone);
   font: 400 1.0625rem/1.6 var(--f-body);
@@ -64,7 +61,7 @@ button { font: inherit; color: inherit; }
 /* ---------- the gold frame around the whole window ---------- */
 .frame, .frame::after {
   position: fixed;
-  inset: calc(var(--rt) - 1px) calc(var(--rr) - 1px) calc(var(--rb) - 1px) calc(var(--rl) - 1px);
+  inset: calc(var(--rim) - 1px);
   border-radius: var(--fr);
   pointer-events: none;
 }
@@ -84,10 +81,8 @@ button { font: inherit; color: inherit; }
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
   animation: travel 9s linear infinite;
 }
-/* nothing scrolls into view outside the frame: solid bands fill the status-bar zone above it and the home-bar zone below */
-body::before, body::after { content: ""; position: fixed; left: 0; right: 0; z-index: 59; background: var(--ink); pointer-events: none; }
-body::before { top: 0; height: var(--rt); }
-body::after { bottom: 0; height: var(--rb); }
+/* the frame runs along the edge of the screen; inside it, the zone with the clock and battery stays solid so the page never shows through */
+body::before { content: ""; position: fixed; left: 0; right: 0; top: 0; height: calc(var(--rim) + var(--st)); z-index: 21; background: var(--ink); pointer-events: none; }
 @keyframes breathe { from { filter: brightness(.85); } to { filter: brightness(1.2); } }
 @keyframes travel { to { --turn: 360deg; } }
 
@@ -122,11 +117,11 @@ body::after { bottom: 0; height: var(--rb); }
 
 /* ---------- header ---------- */
 .top {
-  position: sticky; top: var(--rt); z-index: 20;
+  position: sticky; top: calc(var(--rim) + var(--st)); z-index: 20;
   background: color-mix(in srgb, var(--ink) 80%, transparent);
   -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--hair);
-  border-radius: calc(var(--fr) - 1px) calc(var(--fr) - 1px) 0 0;
+  border-radius: max(0px, calc(var(--fr) - 1px - var(--st) * 99)) max(0px, calc(var(--fr) - 1px - var(--st) * 99)) 0 0;
 }
 .top__row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 60px; }
 .brand { display: inline-flex; align-items: baseline; gap: .7rem; text-decoration: none; }
@@ -207,7 +202,7 @@ body::after { bottom: 0; height: var(--rb); }
 
 /* ---------- hero ---------- */
 .hero { position: relative; }
-.hero .stage { height: calc(100svh - 60px - var(--rt) - var(--rb)); min-height: 480px; max-height: 900px; }
+.hero .stage { height: calc(100svh - 60px - var(--rim) * 2 - var(--st)); min-height: 480px; max-height: 900px; }
 .hero__intro { display: grid; gap: 1.5rem; justify-items: start; grid-template-columns: minmax(0, 1fr); padding-block: clamp(2.4rem, 6vw, 4rem); }
 @keyframes sheen { 0%, 55% { background-position: 140% 0; } 100% { background-position: -40% 0; } }
 .lead { max-width: 16ch; font: 400 clamp(2.5rem, 6vw, 4rem)/1.04 var(--f-display); text-wrap: balance; }
@@ -334,7 +329,7 @@ body::after { bottom: 0; height: var(--rb); }
 
 /* ---------- ordering ---------- */
 .buybar {
-  position: fixed; left: var(--rl); right: var(--rr); bottom: var(--rb); z-index: 15; display: none;
+  position: fixed; left: var(--rim); right: var(--rim); bottom: var(--rim); z-index: 15; display: none;
   padding: .7rem var(--gr) calc(.7rem + env(safe-area-inset-bottom, 0px)) var(--gl);
   background: color-mix(in srgb, var(--ink) 88%, transparent);
   -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
@@ -393,7 +388,7 @@ body::after { bottom: 0; height: var(--rb); }
   .hero .facts { margin-top: .5rem; width: 100%; }
 }
 @media (max-width: 760px) {
-  :root { --fr: 32px; }
+  :root { --fr: 44px; }
   .nav a, .brand__sub, .nav .btn { display: none; }
   .top__row { justify-content: center; }
   .grid, .grid--furs, .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -407,8 +402,6 @@ body::after { bottom: 0; height: var(--rb); }
   .buybar { display: block; }
   .foot__row { padding-bottom: 6rem; }
 }
-/* opened full screen from the home screen, the frame sits on the phone's own rounded corners */
-@media (max-width: 760px) and (display-mode: standalone), (max-width: 760px) and (display-mode: fullscreen) { :root { --fr: 46px; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }

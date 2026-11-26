@@ -48,8 +48,6 @@ ITEMS = {
 }
 LIGHT = {"corset-white", "corset-mesh", "f-model-brown", "set-black", "dress-black"}  # photos so pale that the gold word needs a darker body
 WORDS = {"trench1": "Тренчі", "trench2": "Тренчі", "jacket": "Куртки", "body": "Купальники", "bodysuit": "Боді"}  # runway word when it differs from the section name
-# living photos: frames prefix -> (the piece it shows, number of frames taken from its video)
-STRIPS = {"s-black": ("set-black", 8), "s-blue": ("suit-grey", 6)}
 EXTRA = {"sw-black": "sw-black.jpg", "sw-blue": "sw-blue.jpg", "sw-green": "sw-green.jpg"}
 MIME = {".webp": "image/webp", ".jpg": "image/jpeg", ".png": "image/png"}
 
@@ -65,7 +63,6 @@ def images(inline):
     rows = ['  --stroke: url("%s");' % url("stroke.webp", inline), '  --stroke-big: url("%s");' % url("b-big.webp", inline)]
     rows += ['  --i-%s: url("%s");' % (k, url(v[0], inline)) for k, v in ITEMS.items()]
     rows += ['  --i-%s: url("%s");' % (k, url(v, inline)) for k, v in EXTRA.items()]
-    rows += ['  --%s-%d: url("%s");' % (p, n, url("%s-%d.jpg" % (p, n), inline)) for p, (k, count) in STRIPS.items() for n in range(1, count + 1)]
     return "\n".join(rows)
 
 
@@ -87,22 +84,14 @@ def in_cat(cat):
 
 
 def reels(keys):
-    """A key is a piece from ITEMS, or "live:<prefix>" for a living photo from STRIPS."""
     slides = ""
-    for key in keys:
-        strip = key[5:] if key.startswith("live:") else None
-        k = STRIPS[strip][0] if strip else key
+    for k in keys:
         f, name, note, price, pos, cat = ITEMS[k]
         line = note + (" · " + price if price else "")
-        if strip:
-            frames = "".join('<i%s style="background-image:var(--%s-%d)"></i>' % (' class="on"' if n == 1 else "", strip, n) for n in range(1, STRIPS[strip][1] + 1))
-            img = '<div class="reels__img reels__img--live">%s</div>' % frames
-        else:
-            img = '<div class="reels__img" style="background-image:var(--i-%s);background-position:%s"></div>' % (k, pos)
         word = WORDS.get(k) or (CATS[cat][0] if cat in CATS else "Хутро")
         slides += '''
-        <div class="reels__slide%s">%s<span class="reels__word">%s</span><div class="cap"><b>%s</b><span>%s</span><button class="buy" type="button" data-order="%s" data-price="%s">Замовити</button></div></div>''' % (
-            " reels__slide--light" if k in LIGHT else "", img, word, e(name), e(line), e(name), e(price))
+        <div class="reels__slide%s"><div class="reels__img" style="background-image:var(--i-%s);background-position:%s"></div><span class="reels__word">%s</span><div class="cap"><b>%s</b><span>%s</span><button class="buy" type="button" data-order="%s" data-price="%s">Замовити</button></div></div>''' % (
+            " reels__slide--light" if k in LIGHT else "", k, pos, word, e(name), e(line), e(name), e(price))
     return '''      <div class="stage reels" data-reels aria-label="Нові надходження: торкніться, щоб гортати">
         <div class="reels__bars"></div>%s
         <div class="reels__wipe"></div>
@@ -174,7 +163,7 @@ def catalog():
 
 
 BLOCKS = {
-    "{{STAGE_HERO}}": reels(["trench1", "live:s-black", "dress-black", "f-model-brown", "live:s-blue", "corset-mesh"]),
+    "{{STAGE_HERO}}": reels(["trench1", "set-black", "dress-black", "f-model-brown", "suit-grey", "corset-mesh"]),
     "{{STAGE_NEW}}": spot(["jacket", "dress-white", "bodysuit", "dress-green"]),
     "{{STAGE_WINTER}}": trip(["f-model-grey", "f-stripe", "f-model-brown", "f-silver"]),
     "{{FURS}}": furs(["f-model-brown", "f-model-grey", "f-stripe", "f-silver", "f-beige", "f-fox"]),

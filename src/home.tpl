@@ -29,6 +29,11 @@
   --f-body: "Jost", "Century Gothic", "Segoe UI", system-ui, sans-serif;
   --ease: cubic-bezier(.2, .7, .2, 1);
   --rim: 7px;
+  --rt: max(var(--rim), env(safe-area-inset-top, 0px));
+  --rr: max(var(--rim), env(safe-area-inset-right, 0px));
+  --rb: max(var(--rim), env(safe-area-inset-bottom, 0px));
+  --rl: max(var(--rim), env(safe-area-inset-left, 0px));
+  --fr: 24px;
   --gl: max(20px, env(safe-area-inset-left, 0px));
   --gr: max(20px, env(safe-area-inset-right, 0px));
 {{IMAGES}}
@@ -39,10 +44,10 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-[id] { scroll-margin-top: calc(68px + var(--rim)); }
+[id] { scroll-margin-top: calc(68px + var(--rt)); }
 body {
   margin: 0;
-  padding: var(--rim);
+  padding: var(--rt) var(--rim) var(--rb);
   background: var(--ink);
   color: var(--bone);
   font: 400 1.0625rem/1.6 var(--f-body);
@@ -59,8 +64,8 @@ button { font: inherit; color: inherit; }
 /* ---------- the gold frame around the whole window ---------- */
 .frame, .frame::after {
   position: fixed;
-  inset: calc(var(--rim) - 1px);
-  border-radius: 24px;
+  inset: calc(var(--rt) - 1px) calc(var(--rr) - 1px) calc(var(--rb) - 1px) calc(var(--rl) - 1px);
+  border-radius: var(--fr);
   pointer-events: none;
 }
 .frame {
@@ -113,11 +118,11 @@ button { font: inherit; color: inherit; }
 
 /* ---------- header ---------- */
 .top {
-  position: sticky; top: var(--rim); z-index: 20;
+  position: sticky; top: var(--rt); z-index: 20;
   background: color-mix(in srgb, var(--ink) 80%, transparent);
   -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--hair);
-  border-radius: 23px 23px 0 0;
+  border-radius: calc(var(--fr) - 1px) calc(var(--fr) - 1px) 0 0;
 }
 .top__row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 60px; }
 .brand { display: inline-flex; align-items: baseline; gap: .7rem; text-decoration: none; }
@@ -156,10 +161,6 @@ button { font: inherit; color: inherit; }
 @keyframes rise-in { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
 .reels__img { position: absolute; inset: -4%; background: center / cover no-repeat; }
 .reels__slide.on .reels__img { animation: drift 5.5s ease-out both; }
-/* a living photo: frames from a video stacked on top of each other, shown one after another */
-.reels__img--live i { position: absolute; inset: 0; background: center / cover no-repeat; opacity: 0; }
-.reels__img--live i.on { opacity: 1; transition: opacity .2s linear; }
-@keyframes drift { from { scale: 1; translate: 0 2%; } to { scale: 1.14; translate: 0 -2%; } }
 .reels__word {
   position: absolute; left: 0; top: 30%; z-index: 2; white-space: nowrap;
   font: 400 31cqw/1 var(--f-display); letter-spacing: .04em; text-transform: uppercase;
@@ -202,7 +203,7 @@ button { font: inherit; color: inherit; }
 
 /* ---------- hero ---------- */
 .hero { position: relative; }
-.hero .stage { height: calc(100svh - 60px - var(--rim) * 2); min-height: 480px; max-height: 900px; }
+.hero .stage { height: calc(100svh - 60px - var(--rt) - var(--rb)); min-height: 480px; max-height: 900px; }
 .hero__intro { display: grid; gap: 1.5rem; justify-items: start; grid-template-columns: minmax(0, 1fr); padding-block: clamp(2.4rem, 6vw, 4rem); }
 @keyframes sheen { 0%, 55% { background-position: 140% 0; } 100% { background-position: -40% 0; } }
 .lead { max-width: 16ch; font: 400 clamp(2.5rem, 6vw, 4rem)/1.04 var(--f-display); text-wrap: balance; }
@@ -329,11 +330,11 @@ button { font: inherit; color: inherit; }
 
 /* ---------- ordering ---------- */
 .buybar {
-  position: fixed; left: var(--rim); right: var(--rim); bottom: var(--rim); z-index: 15; display: none;
+  position: fixed; left: var(--rl); right: var(--rr); bottom: var(--rb); z-index: 15; display: none;
   padding: .7rem var(--gr) calc(.7rem + env(safe-area-inset-bottom, 0px)) var(--gl);
   background: color-mix(in srgb, var(--ink) 88%, transparent);
   -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
-  border-top: 1px solid var(--hair); border-radius: 0 0 23px 23px;
+  border-top: 1px solid var(--hair); border-radius: 0 0 calc(var(--fr) - 1px) calc(var(--fr) - 1px);
   translate: 0 110%; transition: translate .5s var(--ease);
 }
 .buybar.show { translate: 0 0; }
@@ -388,6 +389,7 @@ button { font: inherit; color: inherit; }
   .hero .facts { margin-top: .5rem; width: 100%; }
 }
 @media (max-width: 760px) {
+  :root { --fr: 32px; }
   .nav a, .brand__sub, .nav .btn { display: none; }
   .top__row { justify-content: center; }
   .grid, .grid--furs, .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -401,6 +403,8 @@ button { font: inherit; color: inherit; }
   .buybar { display: block; }
   .foot__row { padding-bottom: 6rem; }
 }
+/* opened full screen from the home screen, the frame sits on the phone's own rounded corners */
+@media (max-width: 760px) and (display-mode: standalone), (max-width: 760px) and (display-mode: fullscreen) { :root { --fr: 46px; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -433,6 +437,7 @@ button { font: inherit; color: inherit; }
       <div class="actions">
         <button class="btn btn--gold" type="button" data-order="">Замовити</button>
         <a class="btn btn--line" href="#cats">Дивитися розділи</a>
+        <a class="btn btn--line" href="#winter">Хутро</a>
       </div>
       <dl class="facts">
         <div><dt>Працюємо</dt><dd>9:00 – 20:30</dd></div>
@@ -600,26 +605,18 @@ button { font: inherit; color: inherit; }
     var slides = [].slice.call(el.querySelectorAll('.reels__slide')), bars = [], wipe = el.querySelector('.reels__wipe');
     var barBox = el.querySelector('.reels__bars'), cur = -1, started = 0, DUR = 4400, paused = 0;
     slides.forEach(function () { var i = document.createElement('i'); barBox.appendChild(i); bars.push(i); });
-    var lives = slides.map(function (s) { var fr = [].slice.call(s.querySelectorAll('.reels__img--live i')); return fr.length ? { fr: fr, i: 0, z: 1, at: 0 } : null; });
-    function show(L, n, now) {
-      var prev = L.i; L.i = n; L.at = now;
-      L.fr[n].style.zIndex = ++L.z; L.fr[n].classList.add('on');
-      L.fr.forEach(function (f, k) { if (k !== n && k !== prev) f.classList.remove('on'); });
-    }
     function go(n, now) {
       var prev = cur; cur = (n + slides.length) % slides.length;
       slides.forEach(function (s, i) { s.classList.toggle('on', i === cur); s.classList.toggle('was', i === prev && prev !== cur); });
       if (prev >= 0 && !calm) { wipe.classList.remove('go'); void wipe.offsetWidth; wipe.classList.add('go'); }
       bars.forEach(function (b, i) { b.style.setProperty('--w', i < cur ? '100%' : '0%'); });
       started = now;
-      if (lives[cur]) { lives[cur].i = 0; show(lives[cur], 0, now + 400); }
     }
     function frame(now) {
       requestAnimationFrame(frame);
       if (!live(el)) { if (!paused) paused = now; return; }
       if (paused) { started += now - paused; paused = 0; }
-      var L = lives[cur], p = Math.min(1, (now - started) / (L ? 6400 : DUR));
-      if (L && now - L.at > (L.i === L.fr.length - 1 ? 900 : 300)) show(L, (L.i + 1) % L.fr.length, now);
+      var p = Math.min(1, (now - started) / DUR);
       bars[cur].style.setProperty('--w', (p * 100).toFixed(1) + '%');
       if (p >= 1) go(cur + 1, now);
     }
@@ -708,6 +705,12 @@ button { font: inherit; color: inherit; }
   }
   chips.forEach(function (c) { c.addEventListener('click', function () { filter(c.getAttribute('data-filter')); }); });
   [].forEach.call(document.querySelectorAll('.tile[data-cat]'), function (a) { a.addEventListener('click', function () { filter(a.getAttribute('data-cat')); }); });
+
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="#"]'), to = a && document.getElementById(a.getAttribute('href').slice(1));
+    if (!to) return;
+    e.preventDefault(); to.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+  });
 
   /* ----- scroll reveal ----- */
   if (!calm && 'IntersectionObserver' in window) {

@@ -15,24 +15,30 @@ e = lambda s: html.escape(s, quote=True)
 # section key -> (name, photo shown on its tile)
 CATS = {
     "suits": ("Костюми", "suit-ash"),
-    "dresses": ("Сукні", "dress-red"),
-    "trench": ("Тренчі", "trench1"),
-    "corsets": ("Корсети", "corset-white"),
-    "swim": ("Купальники", "body"),
+    "dresses": ("Сукні", "dress-black"),
+    "outer": ("Верхній одяг", "trench1"),
+    "corsets": ("Корсети", "corset-mesh"),
+    "swim": ("Купальники й боді", "body"),
 }
 
 # key -> (file, name, note, price, background-position, section)
 ITEMS = {
-    "suit-ash": ("suit-ash.jpg", "Костюм-двійка", "попіл або мокко, на флісі", "1480 грн", "45% 40%", "suits"),
-    "set-black": ("set-black.jpg", "Костюм-трійка", "чорний · топ, худі та штани палаццо", "", "50% 60%", "suits"),
-    "set-white": ("set-white.jpg", "Комплект з воланами", "білий", "", "center", "suits"),
-    "suit-grey": ("suit-grey.jpg", "Спортивний костюм", "сіро-блакитний", "", "center", "suits"),
+    "suit-ash": ("suit-ash.jpg", "Костюм-двійка", "попіл або мокко, на флісі · 42–48", "1480 грн", "40% 30%", "suits"),
+    "set-black": ("set-black.jpg", "Костюм-трійка", "чорний · топ, кофта й штани палаццо", "", "50% 40%", "suits"),
+    "set-white": ("set-white.jpg", "Комплект з воланами", "білий · топ і спідниця", "", "50% 40%", "suits"),
+    "suit-grey": ("suit-grey.jpg", "Спортивний костюм", "блакитний, на флісі", "", "50% 45%", "suits"),
     "jumpsuit": ("jumpsuit.jpg", "Комбінезон на бретелях", "чорний", "", "center", "suits"),
+    "dress-black": ("dress-black.jpg", "Сукня міді", "чорна, з відкритими плечима", "", "50% 25%", "dresses"),
+    "dress-white": ("dress-white.jpg", "Сукня шовкова", "біла, з розрізом", "1280 грн", "50% 30%", "dresses"),
+    "dress-green": ("dress-green.jpg", "Сукня з воланами", "зелена", "980 грн", "50% 20%", "dresses"),
     "dress-red": ("dress-red.jpg", "Сукня з трояндою", "червона · 42–48", "1480 грн", "center", "dresses"),
-    "trench1": ("trench1.jpg", "Тренч з екошкіри", "чорний, на підкладці", "2280 грн", "50% 20%", "trench"),
-    "trench2": ("trench2.jpg", "Тренч з поясом", "екошкіра, чорний", "1980 грн", "55% 30%", "trench"),
+    "trench1": ("trench1.jpg", "Тренч з екошкіри", "чорний, на підкладці", "2280 грн", "50% 20%", "outer"),
+    "trench2": ("trench2.jpg", "Тренч з поясом", "екошкіра, чорний", "1980 грн", "55% 30%", "outer"),
+    "jacket": ("jacket.jpg", "Куртка з екошкіри", "чорна", "1280 грн", "50% 35%", "outer"),
     "corset-white": ("corset-white.jpg", "Корсет з екошкіри", "білий, пуш-ап", "1100 грн", "center", "corsets"),
-    "body": ("body.jpg", "Суцільний купальник", "чорний", "800 грн", "50% 70%", "swim"),
+    "corset-mesh": ("corset-mesh.jpg", "Корсет із сіткою", "білий із чорним кантом", "500 грн", "center", "corsets"),
+    "body": ("body.jpg", "Суцільний купальник", "чорний", "800 грн", "50% 30%", "swim"),
+    "bodysuit": ("bodysuit.jpg", "Боді з екошкіри", "чорне", "", "50% 30%", "swim"),
     "f-model-brown": ("f-model-brown.jpg", "Жилет з рукавами, капучино", "натуральне хутро", "", "50% 18%", "winter"),
     "f-model-grey": ("f-model-grey.jpg", "Жилет з рукавами, графіт", "натуральне хутро", "", "50% 22%", "winter"),
     "f-stripe": ("f-stripe.jpg", "Шуба у смужку", "натуральне хутро", "", "50% 30%", "winter"),
@@ -40,7 +46,10 @@ ITEMS = {
     "f-beige": ("f-beige.jpg", "Хутряний бомбер", "бежевий", "", "center", "winter"),
     "f-fox": ("f-fox.jpg", "Півшубок", "натуральне хутро, коричневий", "", "center", "winter"),
 }
-LIGHT = {"corset-white", "f-model-brown"}  # photos so pale that the gold word needs a darker body
+LIGHT = {"corset-white", "corset-mesh", "f-model-brown", "set-black", "dress-black"}  # photos so pale that the gold word needs a darker body
+WORDS = {"trench1": "Тренчі", "trench2": "Тренчі", "jacket": "Куртки", "body": "Купальники", "bodysuit": "Боді"}  # runway word when it differs from the section name
+# living photos: frames prefix -> (the piece it shows, number of frames taken from its video)
+STRIPS = {"s-black": ("set-black", 8), "s-blue": ("suit-grey", 6)}
 EXTRA = {"sw-black": "sw-black.jpg", "sw-blue": "sw-blue.jpg", "sw-green": "sw-green.jpg"}
 MIME = {".webp": "image/webp", ".jpg": "image/jpeg", ".png": "image/png"}
 
@@ -56,6 +65,7 @@ def images(inline):
     rows = ['  --stroke: url("%s");' % url("stroke.webp", inline), '  --stroke-big: url("%s");' % url("b-big.webp", inline)]
     rows += ['  --i-%s: url("%s");' % (k, url(v[0], inline)) for k, v in ITEMS.items()]
     rows += ['  --i-%s: url("%s");' % (k, url(v, inline)) for k, v in EXTRA.items()]
+    rows += ['  --%s-%d: url("%s");' % (p, n, url("%s-%d.jpg" % (p, n), inline)) for p, (k, count) in STRIPS.items() for n in range(1, count + 1)]
     return "\n".join(rows)
 
 
@@ -77,13 +87,22 @@ def in_cat(cat):
 
 
 def reels(keys):
+    """A key is a piece from ITEMS, or "live:<prefix>" for a living photo from STRIPS."""
     slides = ""
-    for k in keys:
+    for key in keys:
+        strip = key[5:] if key.startswith("live:") else None
+        k = STRIPS[strip][0] if strip else key
         f, name, note, price, pos, cat = ITEMS[k]
         line = note + (" · " + price if price else "")
+        if strip:
+            frames = "".join('<i%s style="background-image:var(--%s-%d)"></i>' % (' class="on"' if n == 1 else "", strip, n) for n in range(1, STRIPS[strip][1] + 1))
+            img = '<div class="reels__img reels__img--live">%s</div>' % frames
+        else:
+            img = '<div class="reels__img" style="background-image:var(--i-%s);background-position:%s"></div>' % (k, pos)
+        word = WORDS.get(k) or (CATS[cat][0] if cat in CATS else "Хутро")
         slides += '''
-        <div class="reels__slide%s"><div class="reels__img" style="background-image:var(--i-%s);background-position:%s"></div><span class="reels__word">%s</span><div class="cap"><b>%s</b><span>%s</span><button class="buy" type="button" data-order="%s" data-price="%s">Замовити</button></div></div>''' % (
-            " reels__slide--light" if k in LIGHT else "", k, pos, CATS[cat][0] if cat in CATS else "Хутро", e(name), e(line), e(name), e(price))
+        <div class="reels__slide%s">%s<span class="reels__word">%s</span><div class="cap"><b>%s</b><span>%s</span><button class="buy" type="button" data-order="%s" data-price="%s">Замовити</button></div></div>''' % (
+            " reels__slide--light" if k in LIGHT else "", img, word, e(name), e(line), e(name), e(price))
     return '''      <div class="stage reels" data-reels aria-label="Нові надходження: торкніться, щоб гортати">
         <div class="reels__bars"></div>%s
         <div class="reels__wipe"></div>
@@ -100,13 +119,16 @@ def spot(keys):
       </div>''' % (data(keys), tiles)
 
 
-def frost(keys):
-    return '''      <div class="stage frost" data-frost data-items="%s" aria-label="Зимовий розділ: торкніться, щоб побачити наступну річ">
-        <div class="frost__photo"></div>
-        <div class="frost__ice"><i></i></div>
-        <canvas aria-hidden="true"></canvas>
+TAGS = {"f-model-grey": "Графіт", "f-stripe": "Смужка", "f-model-brown": "Капучино", "f-silver": "Срібло", "f-beige": "Беж", "f-fox": "Лисиця"}
+
+
+def trip(keys):
+    panels = "".join('<button class="trip__p" type="button" aria-label="%s"><i style="background-image:var(--i-%s);background-position:%s"></i><span>%s</span></button>'
+                     % (e(ITEMS[k][1]), k, ITEMS[k][4], TAGS[k]) for k in keys)
+    return '''      <div class="stage trip" data-trip data-items="%s">
+        <div class="trip__row">%s</div>
         <div class="cap"><b data-name></b><span data-note></span><button class="buy" type="button" data-order="">Замовити</button></div>
-      </div>''' % data(keys)
+      </div>''' % (data(keys), panels)
 
 
 def tiles():
@@ -152,9 +174,9 @@ def catalog():
 
 
 BLOCKS = {
-    "{{STAGE_HERO}}": reels(["trench1", "suit-ash", "dress-red", "f-model-brown", "corset-white"]),
-    "{{STAGE_NEW}}": spot(["trench2", "suit-ash", "corset-white", "body"]),
-    "{{STAGE_WINTER}}": frost(["f-model-grey", "f-stripe", "f-model-brown", "f-silver", "f-beige"]),
+    "{{STAGE_HERO}}": reels(["trench1", "live:s-black", "dress-black", "f-model-brown", "live:s-blue", "corset-mesh"]),
+    "{{STAGE_NEW}}": spot(["jacket", "dress-white", "bodysuit", "dress-green"]),
+    "{{STAGE_WINTER}}": trip(["f-model-grey", "f-stripe", "f-model-brown", "f-silver"]),
     "{{FURS}}": furs(["f-model-brown", "f-model-grey", "f-stripe", "f-silver", "f-beige", "f-fox"]),
     "{{TILES}}": tiles(),
     "{{CHIPS}}": chips(),

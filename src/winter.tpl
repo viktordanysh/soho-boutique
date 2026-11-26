@@ -122,7 +122,7 @@ h2 small { margin-left: .6em; padding: .25em .7em; border: 1px solid var(--gold)
   </header>
   <ol class="list">
     <li class="idea">
-      <div class="idea__head"><span class="idea__num">1</span><h2>Морозне скло <small>стоїть на сайті</small></h2></div>
+      <div class="idea__head"><span class="idea__num">1</span><h2>Морозне скло</h2></div>
       <div class="stage frost" data-fx="frost"><div class="frost__photo"></div><div class="frost__ice"><i></i></div><canvas aria-hidden="true"></canvas><div class="cap"><b data-name></b><span data-note></span></div></div>
       <p><b>Що видно:</b> фото за замерзлою шибкою. Скло відтає від середини, хутро проступає різко, падає сніг. Потім шибка знову береться інеєм і відкриває наступну річ.</p>
     </li>
@@ -132,7 +132,7 @@ h2 small { margin-left: .6em; padding: .25em .7em; border: 1px solid var(--gold)
       <p><b>Що видно:</b> стос фотокарток, як знімки на столі. Верхня картка відлітає вбік і лягає під низ, відкриваючи наступну.</p>
     </li>
     <li class="idea">
-      <div class="idea__head"><span class="idea__num">3</span><h2>Триптих</h2></div>
+      <div class="idea__head"><span class="idea__num">3</span><h2>Триптих <small>обрано, стоїть на сайті</small></h2></div>
       <div class="stage trip" data-fx="trip"><div class="trip__row"><button class="trip__p" type="button"><i></i><span></span></button><button class="trip__p" type="button"><i></i><span></span></button><button class="trip__p" type="button"><i></i><span></span></button></div><div class="cap"><b data-name></b><span data-note></span></div></div>
       <p><b>Що видно:</b> три вузькі панелі поруч. Одна розкривається на всю ширину, дві інші темніють і чекають. Видно одразу весь розділ.</p>
     </li>

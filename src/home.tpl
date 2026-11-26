@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Forum&family=Jost:wght@300;400;500&display=swap">
 <style>
 /* Layout: a black stage inside a glowing gold frame. The runway opens the page, section tiles and chips
-   give the catalogue its structure, the winter block thaws behind frosted glass lower down. */
+   give the catalogue its structure, the winter block is a triptych of fur panels lower down. */
 :root {
   --ink: #0c0a07;
   --ink-2: #17130d;
@@ -35,7 +35,6 @@
   color-scheme: dark;
 }
 @property --paint { syntax: "<percentage>"; inherits: false; initial-value: 114%; }
-@property --melt { syntax: "<percentage>"; inherits: true; initial-value: 0%; }
 @property --turn { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -157,6 +156,9 @@ button { font: inherit; color: inherit; }
 @keyframes rise-in { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
 .reels__img { position: absolute; inset: -4%; background: center / cover no-repeat; }
 .reels__slide.on .reels__img { animation: drift 5.5s ease-out both; }
+/* a living photo: frames from a video stacked on top of each other, shown one after another */
+.reels__img--live i { position: absolute; inset: 0; background: center / cover no-repeat; opacity: 0; }
+.reels__img--live i.on { opacity: 1; transition: opacity .2s linear; }
 @keyframes drift { from { scale: 1; translate: 0 2%; } to { scale: 1.14; translate: 0 -2%; } }
 .reels__word {
   position: absolute; left: 0; top: 30%; z-index: 2; white-space: nowrap;
@@ -189,27 +191,14 @@ button { font: inherit; color: inherit; }
 .spot__slogan { position: absolute; left: 0; right: 0; top: 8%; z-index: 5; text-align: center; pointer-events: none; font: 400 9.6cqw/1.05 var(--f-display); color: var(--gold-hi); text-shadow: 0 0 18px #000, 0 0 40px #000; }
 .spot .cap { height: var(--cap); padding-top: 5cqw; align-content: start; background: var(--ink); border-top: 1px solid var(--hair); }
 
-/* frosted glass that thaws (winter block) */
-.frost { cursor: pointer; }
-.frost__photo { position: absolute; inset: 0; background: center / cover no-repeat; scale: 1.02; transition: scale 1s ease-in; }
-.frost.open .frost__photo { scale: 1.1; transition: scale 7s ease-out; }
-.frost__ice {
-  position: absolute; inset: 0; z-index: 2; overflow: hidden; --melt: 0%;
-  -webkit-mask-image: radial-gradient(circle at 50% 40%, transparent calc(var(--melt) - 30%), #000 var(--melt));
-  mask-image: radial-gradient(circle at 50% 40%, transparent calc(var(--melt) - 30%), #000 var(--melt));
-  transition: --melt .9s ease-in;
-}
-.frost.open .frost__ice { --melt: 160%; transition: --melt 2.8s cubic-bezier(.3, .55, .3, 1); }
-.frost__ice i { position: absolute; inset: -8%; background: center / cover no-repeat; filter: blur(3.4cqw) brightness(1.15) saturate(.35); }
-.frost__ice::after {
-  content: ""; position: absolute; inset: 0;
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.7 -.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-    radial-gradient(120% 90% at 50% 40%, rgba(222, 232, 242, .28), rgba(222, 232, 242, .62));
-}
-.frost canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; }
-.frost .cap { opacity: 0; translate: 0 12px; transition: opacity .5s, translate .5s var(--ease); }
-.frost.open .cap { opacity: 1; translate: 0 0; transition-delay: 1s; }
+/* triptych: narrow panels side by side, one opens wide (winter block) */
+.trip__row { position: absolute; inset: 0; display: flex; gap: 3px; background: var(--ink); }
+.trip__p { position: relative; flex: 1 1 0; min-width: 0; padding: 0; border: 0; overflow: hidden; cursor: pointer; background: #000; transition: flex-grow 1s var(--ease); }
+.trip__p.on { flex-grow: 6.5; }
+.trip__p i { position: absolute; top: 0; bottom: 0; left: 50%; width: 82cqw; translate: -50% 0; background: center / cover no-repeat; filter: brightness(.36) saturate(.4); transition: filter 1s, scale 6s ease-out; }
+.trip__p.on i { filter: none; scale: 1.08; }
+.trip__p span { position: absolute; top: 6cqw; left: 50%; translate: -50% 0; writing-mode: vertical-rl; font: 400 4.4cqw/1 var(--f-display); letter-spacing: .14em; color: var(--gold-hi); white-space: nowrap; transition: opacity .5s; }
+.trip__p.on span { opacity: 0; }
 
 /* ---------- hero ---------- */
 .hero { position: relative; }
@@ -476,7 +465,7 @@ button { font: inherit; color: inherit; }
       <div class="feat__text">
         <p class="eyebrow">Нове</p>
         <h2 class="h2" data-reveal>Зараз у <span class="u">бутику</span></h2>
-        <p>Тренчі з екошкіри, костюми на флісі, корсети й купальники. Світло йде за пальцем і показує річ. Розміри 42–52 залежно від моделі.</p>
+        <p>Куртки з екошкіри, шовкові сукні, боді й сукні на літо. Світло йде за пальцем і показує річ. Розміри 42–52 залежно від моделі.</p>
         <div class="actions"><a class="btn btn--line" href="#collection">Уся колекція</a></div>
       </div>
     </div>
@@ -611,18 +600,26 @@ button { font: inherit; color: inherit; }
     var slides = [].slice.call(el.querySelectorAll('.reels__slide')), bars = [], wipe = el.querySelector('.reels__wipe');
     var barBox = el.querySelector('.reels__bars'), cur = -1, started = 0, DUR = 4400, paused = 0;
     slides.forEach(function () { var i = document.createElement('i'); barBox.appendChild(i); bars.push(i); });
+    var lives = slides.map(function (s) { var fr = [].slice.call(s.querySelectorAll('.reels__img--live i')); return fr.length ? { fr: fr, i: 0, z: 1, at: 0 } : null; });
+    function show(L, n, now) {
+      var prev = L.i; L.i = n; L.at = now;
+      L.fr[n].style.zIndex = ++L.z; L.fr[n].classList.add('on');
+      L.fr.forEach(function (f, k) { if (k !== n && k !== prev) f.classList.remove('on'); });
+    }
     function go(n, now) {
       var prev = cur; cur = (n + slides.length) % slides.length;
       slides.forEach(function (s, i) { s.classList.toggle('on', i === cur); s.classList.toggle('was', i === prev && prev !== cur); });
       if (prev >= 0 && !calm) { wipe.classList.remove('go'); void wipe.offsetWidth; wipe.classList.add('go'); }
       bars.forEach(function (b, i) { b.style.setProperty('--w', i < cur ? '100%' : '0%'); });
       started = now;
+      if (lives[cur]) { lives[cur].i = 0; show(lives[cur], 0, now + 400); }
     }
     function frame(now) {
       requestAnimationFrame(frame);
       if (!live(el)) { if (!paused) paused = now; return; }
       if (paused) { started += now - paused; paused = 0; }
-      var p = Math.min(1, (now - started) / DUR);
+      var L = lives[cur], p = Math.min(1, (now - started) / (L ? 6400 : DUR));
+      if (L && now - L.at > (L.i === L.fr.length - 1 ? 900 : 300)) show(L, (L.i + 1) % L.fr.length, now);
       bars[cur].style.setProperty('--w', (p * 100).toFixed(1) + '%');
       if (p >= 1) go(cur + 1, now);
     }
@@ -674,47 +671,24 @@ button { font: inherit; color: inherit; }
     if (!calm) requestAnimationFrame(frame);
   }
 
-  /* ----- frost: the glass thaws from the middle, freezes over, shows the next piece; a tap skips ahead ----- */
-  function initFrost(el) {
-    var photo = el.querySelector('.frost__photo'), ice = el.querySelector('.frost__ice i'), cv = el.querySelector('canvas');
-    var items = JSON.parse(el.getAttribute('data-items')), nameEl = el.querySelector('[data-name]'), noteEl = el.querySelector('[data-note]'), buy = el.querySelector('.buy');
-    var i = 0, due = 0, busy = false;
-    function set(n) {
-      i = n % items.length; var it = items[i];
-      photo.style.backgroundImage = ice.style.backgroundImage = 'var(' + it.img + ')';
-      photo.style.backgroundPosition = ice.style.backgroundPosition = it.pos || 'center';
-      nameEl.textContent = it.name; noteEl.textContent = line2(it); setBuy(buy, it);
+  /* ----- triptych: panels take turns opening; a tap opens the one you touch ----- */
+  function initTrip(el) {
+    var ps = [].slice.call(el.querySelectorAll('.trip__p')), items = JSON.parse(el.getAttribute('data-items'));
+    var nameEl = el.querySelector('[data-name]'), noteEl = el.querySelector('[data-note]'), buy = el.querySelector('.buy'), cur = -1, due = 0;
+    function go(n) {
+      cur = (n + ps.length) % ps.length;
+      ps.forEach(function (p, k) { p.classList.toggle('on', k === cur); p.setAttribute('aria-pressed', k === cur ? 'true' : 'false'); });
+      nameEl.textContent = items[cur].name; noteEl.textContent = line2(items[cur]); setBuy(buy, items[cur]);
+      due = performance.now() + 4200;
     }
-    function next() {
-      if (busy) return;
-      var rest = function () { busy = false; due = performance.now() + 5200; };
-      busy = true;
-      if (!el.classList.contains('open')) { el.classList.add('open'); return rest(); }
-      el.classList.remove('open');
-      setTimeout(function () { set(i + 1); el.classList.add('open'); rest(); }, 1000);
-    }
-    watch(el); set(0);
-    if (calm) { el.classList.add('open'); return; }
-    el.addEventListener('click', function (e) { if (!e.target.closest('[data-order]')) next(); });
-    setInterval(function () { if (!live(el)) { due = Math.max(due, performance.now() + 600); return; } if (performance.now() >= due) next(); }, 200);
-    var W = 0, H = 0, ctx, flakes = [];
-    function size() { var f = fit(cv); W = f.w; H = f.h; ctx = f.ctx; }
-    for (var k = 0; k < 46; k++) flakes.push({ x: Math.random(), y: Math.random(), r: .6 + Math.random() * 1.9, s: .0006 + Math.random() * .0014, ph: Math.random() * 6.28 });
-    size(); window.addEventListener('resize', size);
-    (function frame(now) {
-      requestAnimationFrame(frame);
-      if (!live(el)) return;
-      ctx.clearRect(0, 0, W, H);
-      for (var k = 0; k < flakes.length; k++) {
-        var f = flakes[k]; f.y += f.s; if (f.y > 1.03) { f.y = -.03; f.x = Math.random(); }
-        ctx.beginPath(); ctx.arc((f.x + .02 * Math.sin(now / 1400 + f.ph)) * W, f.y * H, f.r, 0, 6.283);
-        ctx.fillStyle = 'rgba(255,255,255,' + (.35 + .1 * f.r).toFixed(2) + ')'; ctx.fill();
-      }
-    })(0);
+    ps.forEach(function (p, n) { p.addEventListener('click', function () { go(n === cur ? cur + 1 : n); }); });
+    watch(el); go(0);
+    if (calm) return;
+    setInterval(function () { if (!live(el)) { due = Math.max(due, performance.now() + 600); return; } if (performance.now() >= due) go(cur + 1); }, 200);
   }
 
   [].forEach.call(document.querySelectorAll('[data-reels]'), initReels);
-  [].forEach.call(document.querySelectorAll('[data-frost]'), initFrost);
+  [].forEach.call(document.querySelectorAll('[data-trip]'), initTrip);
   [].forEach.call(document.querySelectorAll('[data-spot]'), initSpot);
 
   /* ----- sections: a tile or a chip narrows the catalogue to one section ----- */

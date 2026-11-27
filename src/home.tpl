@@ -229,7 +229,8 @@ body::before { content: ""; position: fixed; left: 0; right: 0; top: 0; height: 
 .facts dd { font: 400 clamp(1.15rem, 2.1vw, 1.6rem)/1.2 var(--f-display); font-variant-numeric: tabular-nums; }
 
 .marquee { overflow: hidden; border-block: 1px solid var(--hair); background: var(--ink-2); }
-.marquee__track { display: flex; width: max-content; animation: slide 40s linear infinite; }
+.marquee__track { display: flex; width: max-content; animation: ribbon 34s linear infinite; }
+@keyframes ribbon { to { transform: translateX(calc(-100% / 6)); } }
 .marquee__track span { display: inline-flex; align-items: center; padding-block: 1.05rem; font: 400 1.05rem/1 var(--f-display); letter-spacing: .3em; text-transform: uppercase; color: var(--gold); white-space: nowrap; }
 .marquee__track span::after { content: ""; width: 6px; height: 6px; margin-inline: 2.2rem; background: var(--gold); transform: rotate(45deg); }
 @keyframes slide { to { transform: translateX(-50%); } }
@@ -464,6 +465,10 @@ body::before { content: ""; position: fixed; left: 0; right: 0; top: 0; height: 
 
   <div class="marquee" aria-label="Костюми, сукні, тренчі, корсети, купальники, хутро">
     <div class="marquee__track" aria-hidden="true">
+      <span>Костюми</span><span>Сукні</span><span>Тренчі</span><span>Корсети</span><span>Купальники</span><span>Хутро</span><span>Топи й боді</span><span>Штани</span>
+      <span>Костюми</span><span>Сукні</span><span>Тренчі</span><span>Корсети</span><span>Купальники</span><span>Хутро</span><span>Топи й боді</span><span>Штани</span>
+      <span>Костюми</span><span>Сукні</span><span>Тренчі</span><span>Корсети</span><span>Купальники</span><span>Хутро</span><span>Топи й боді</span><span>Штани</span>
+      <span>Костюми</span><span>Сукні</span><span>Тренчі</span><span>Корсети</span><span>Купальники</span><span>Хутро</span><span>Топи й боді</span><span>Штани</span>
       <span>Костюми</span><span>Сукні</span><span>Тренчі</span><span>Корсети</span><span>Купальники</span><span>Хутро</span><span>Топи й боді</span><span>Штани</span>
       <span>Костюми</span><span>Сукні</span><span>Тренчі</span><span>Корсети</span><span>Купальники</span><span>Хутро</span><span>Топи й боді</span><span>Штани</span>
     </div>

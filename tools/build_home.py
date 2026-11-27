@@ -99,7 +99,7 @@ def reels(keys):
 
 
 def spot(keys):
-    tiles = "".join('<div style="background-image:var(--i-%s);background-position:%s"></div>' % (k, ITEMS[k][4]) for k in keys)
+    tiles = "".join('<div style="background-image:var(--i-%s);background-position:%s"></div>' % (k, ITEMS[k][4]) for k in keys[:4])
     return '''      <div class="stage spot" data-spot data-items="%s">
         <div class="spot__scene">%s</div>
         <div class="spot__glow"></div>
@@ -164,7 +164,7 @@ def catalog():
 
 BLOCKS = {
     "{{STAGE_HERO}}": reels(["trench1", "set-black", "bodysuit", "f-model-brown", "dress-black", "corset-mesh"]),
-    "{{STAGE_NEW}}": spot(["jacket", "dress-white", "bodysuit", "dress-green"]),
+    "{{STAGE_NEW}}": spot(["jacket", "dress-white", "bodysuit", "dress-green", "trench1", "set-black", "corset-mesh", "f-stripe", "suit-ash", "dress-black", "body", "f-model-brown", "trench2", "set-white", "corset-white", "f-model-grey", "suit-grey", "f-silver", "f-beige", "f-fox"]),
     "{{STAGE_WINTER}}": trip(["f-model-grey", "f-stripe", "f-model-brown", "f-silver"]),
     "{{FURS}}": furs(["f-model-brown", "f-model-grey", "f-stripe", "f-silver", "f-beige", "f-fox"]),
     "{{TILES}}": tiles(),

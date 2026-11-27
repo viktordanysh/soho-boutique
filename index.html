@@ -12,6 +12,9 @@
 <link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="SOHO">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta property="og:type" content="website">
 <meta property="og:title" content="SOHO boutique · Коломия">
 <meta property="og:description" content="Жіночий одяг: костюми, сукні, тренчі, корсети, хутро. Ринкова, 10. Доставка по всій Україні.">
@@ -76,11 +79,13 @@
 @property --turn { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-[id] { scroll-margin-top: calc(68px + var(--rim) + var(--st)); }
+/* the document itself never scrolls: only .page scrolls, inside the frame, so nothing slides under the clock or behind the browser bars and the bars stay put */
+html { -webkit-text-size-adjust: 100%; background: var(--ink); }
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+.page { position: fixed; inset: 0; overflow-x: clip; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scroll-behavior: smooth; padding: var(--rim); }
+[id] { scroll-margin-top: calc(68px + var(--st)); }
 body {
   margin: 0;
-  padding: var(--rim);
   background: var(--ink);
   color: var(--bone);
   font: 400 1.0625rem/1.6 var(--f-body);
@@ -95,13 +100,9 @@ button { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 3px; }
 
 /* ---------- the gold frame around the whole window ---------- */
-/* sized to the large viewport (lvh), so it stays put while the phone browser hides and shows its bars during a swipe */
 .frame, .frame::after { border-radius: var(--fr); pointer-events: none; }
 .frame {
-  position: fixed; z-index: 60;
-  left: calc(var(--rim) - 1px); right: calc(var(--rim) - 1px); top: calc(var(--rim) - 1px);
-  height: calc(100vh - var(--rim) * 2 + 2px);
-  height: calc(100lvh - var(--rim) * 2 + 2px);
+  position: fixed; z-index: 60; inset: calc(var(--rim) - 1px);
   border: 1px solid rgba(240, 216, 150, .5);
   box-shadow: 0 0 0 60px var(--ink), 0 0 6px rgba(240, 216, 150, .35), 0 0 22px rgba(206, 168, 84, .22), inset 0 0 6px rgba(240, 216, 150, .2), inset 0 0 34px rgba(206, 168, 84, .14);
 }
@@ -150,7 +151,7 @@ body::before { content: ""; position: fixed; left: 0; right: 0; top: 0; height: 
 
 /* ---------- header ---------- */
 .top {
-  position: sticky; top: calc(var(--rim) + var(--st)); z-index: 20;
+  position: sticky; top: var(--st); z-index: 20;
   background: color-mix(in srgb, var(--ink) 80%, transparent);
   -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--hair);
@@ -436,13 +437,14 @@ body::before { content: ""; position: fixed; left: 0; right: 0; top: 0; height: 
   .foot__row { padding-bottom: 6rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+  .page { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 </style>
 </head>
 <body>
 <div class="frame" aria-hidden="true"></div>
+<div class="page" id="page">
 
 <header class="top">
   <div class="wrap top__row">
@@ -714,6 +716,7 @@ body::before { content: ""; position: fixed; left: 0; right: 0; top: 0; height: 
     <a href="https://www.instagram.com/soho.boutique_/" target="_blank" rel="noopener">Instagram @soho.boutique_</a>
   </div>
 </footer>
+</div>
 
 <div class="buybar" id="buybar"><button class="btn btn--gold" type="button" data-order="">Замовити</button></div>
 

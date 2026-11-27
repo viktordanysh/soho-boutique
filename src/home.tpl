@@ -475,16 +475,25 @@ body::before { content: ""; position: fixed; left: 0; right: 0; top: 0; height: 
     </div>
   </section>
 
-  <section class="feat feat--flip wrap" id="new">
+  <section class="feat wrap winter" id="winter">
     <div class="feat__grid">
-{{STAGE_NEW}}
+{{STAGE_WINTER}}
       <div class="feat__text">
-        <p class="eyebrow">Нове</p>
-        <h2 class="h2" data-reveal>Зараз у <span class="u">бутику</span></h2>
-        <p>Куртки з екошкіри, шовкові сукні, боді й сукні на літо. Світло йде за пальцем і показує річ. Розміри 42–52 залежно від моделі.</p>
-        <div class="actions"><a class="btn btn--line" href="#collection">Уся колекція</a></div>
+        <p class="eyebrow">Winter season</p>
+        <h2 class="h2" data-reveal>Хутро, яке <span class="u">гріє</span></h2>
+        <p>Жилети з рукавами, шуби в смужку, півшубки й тедді. Хутро треба відчути рукою, тому приходьте приміряти на Ринкову, 10. Або замовляйте, надішлемо в будь-яке місто.</p>
+        <ul class="pricelist">
+          <li data-reveal><div><strong>Хутряні жилети</strong><small>з рукавами й без, кілька кольорів</small></div><em>за запитом</em><button class="btn btn--gold btn--sm" type="button" data-order="Хутряний жилет" data-price="">Замовити</button></li>
+          <li data-reveal><div><strong>Шуби й півшубки</strong><small>натуральне хутро</small></div><em>за запитом</em><button class="btn btn--gold btn--sm" type="button" data-order="Шуба з натурального хутра" data-price="">Замовити</button></li>
+          <li data-reveal><div><strong>Шубка з кролика</strong><small>натуральне хутро, чорна</small></div><em>2480 грн</em><button class="btn btn--gold btn--sm" type="button" data-order="Шубка з кролика" data-price="2480 грн">Замовити</button></li>
+          <li data-reveal><div><strong>Шуба тедді</strong><small><span class="sw" aria-hidden="true"><i style="background-image:var(--i-sw-black)"></i><i style="background-image:var(--i-sw-blue)"></i><i style="background-image:var(--i-sw-green)"></i></span> чорна, блакитна, зелена</small></div><em>1980 грн</em><button class="btn btn--gold btn--sm" type="button" data-order="Шуба тедді" data-price="1980 грн">Замовити</button></li>
+        </ul>
       </div>
     </div>
+    <div class="grid grid--furs">
+{{FURS}}
+    </div>
+    <p class="winter__note">Моделі хутра змінюються щосезону. Напишіть нам, і ми підкажемо, що є зараз і скільки коштує.</p>
   </section>
 
   <div class="floor">
@@ -512,25 +521,16 @@ body::before { content: ""; position: fixed; left: 0; right: 0; top: 0; height: 
     </section>
   </div>
 
-  <section class="feat wrap winter" id="winter">
+  <section class="feat feat--flip wrap" id="new">
     <div class="feat__grid">
-{{STAGE_WINTER}}
+{{STAGE_NEW}}
       <div class="feat__text">
-        <p class="eyebrow">Winter season</p>
-        <h2 class="h2" data-reveal>Хутро, яке <span class="u">гріє</span></h2>
-        <p>Жилети з рукавами, шуби в смужку, півшубки й тедді. Хутро треба відчути рукою, тому приходьте приміряти на Ринкову, 10. Або замовляйте, надішлемо в будь-яке місто.</p>
-        <ul class="pricelist">
-          <li data-reveal><div><strong>Хутряні жилети</strong><small>з рукавами й без, кілька кольорів</small></div><em>за запитом</em><button class="btn btn--gold btn--sm" type="button" data-order="Хутряний жилет" data-price="">Замовити</button></li>
-          <li data-reveal><div><strong>Шуби й півшубки</strong><small>натуральне хутро</small></div><em>за запитом</em><button class="btn btn--gold btn--sm" type="button" data-order="Шуба з натурального хутра" data-price="">Замовити</button></li>
-          <li data-reveal><div><strong>Шубка з кролика</strong><small>натуральне хутро, чорна</small></div><em>2480 грн</em><button class="btn btn--gold btn--sm" type="button" data-order="Шубка з кролика" data-price="2480 грн">Замовити</button></li>
-          <li data-reveal><div><strong>Шуба тедді</strong><small><span class="sw" aria-hidden="true"><i style="background-image:var(--i-sw-black)"></i><i style="background-image:var(--i-sw-blue)"></i><i style="background-image:var(--i-sw-green)"></i></span> чорна, блакитна, зелена</small></div><em>1980 грн</em><button class="btn btn--gold btn--sm" type="button" data-order="Шуба тедді" data-price="1980 грн">Замовити</button></li>
-        </ul>
+        <p class="eyebrow">Нове</p>
+        <h2 class="h2" data-reveal>Зараз у <span class="u">бутику</span></h2>
+        <p>Куртки з екошкіри, шовкові сукні, боді й сукні на літо. Світло йде за пальцем і показує річ. Розміри 42–52 залежно від моделі.</p>
+        <div class="actions"><a class="btn btn--line" href="#collection">Уся колекція</a></div>
       </div>
     </div>
-    <div class="grid grid--furs">
-{{FURS}}
-    </div>
-    <p class="winter__note">Моделі хутра змінюються щосезону. Напишіть нам, і ми підкажемо, що є зараз і скільки коштує.</p>
   </section>
 
   <section class="section wrap" id="stores">

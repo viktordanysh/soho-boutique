@@ -515,21 +515,57 @@ body::before { content: ""; position: fixed; left: 0; right: 0; top: 0; height: 
     </div>
   </section>
 
-  <section class="feat feat--flip wrap" id="new">
+  <section class="feat wrap winter" id="winter">
     <div class="feat__grid">
-      <div class="stage spot" data-spot data-items="[{&quot;img&quot;: &quot;--i-jacket&quot;, &quot;name&quot;: &quot;Куртка з екошкіри&quot;, &quot;note&quot;: &quot;чорна&quot;, &quot;price&quot;: &quot;1280 грн&quot;, &quot;pos&quot;: &quot;50% 35%&quot;}, {&quot;img&quot;: &quot;--i-dress-white&quot;, &quot;name&quot;: &quot;Сукня шовкова&quot;, &quot;note&quot;: &quot;біла, з розрізом&quot;, &quot;price&quot;: &quot;1280 грн&quot;, &quot;pos&quot;: &quot;50% 30%&quot;}, {&quot;img&quot;: &quot;--i-bodysuit&quot;, &quot;name&quot;: &quot;Боді з екошкіри&quot;, &quot;note&quot;: &quot;чорне&quot;, &quot;price&quot;: &quot;&quot;, &quot;pos&quot;: &quot;50% 30%&quot;}, {&quot;img&quot;: &quot;--i-dress-green&quot;, &quot;name&quot;: &quot;Сукня з воланами&quot;, &quot;note&quot;: &quot;зелена&quot;, &quot;price&quot;: &quot;980 грн&quot;, &quot;pos&quot;: &quot;50% 20%&quot;}]">
-        <div class="spot__scene"><div style="background-image:var(--i-jacket);background-position:50% 35%"></div><div style="background-image:var(--i-dress-white);background-position:50% 30%"></div><div style="background-image:var(--i-bodysuit);background-position:50% 30%"></div><div style="background-image:var(--i-dress-green);background-position:50% 20%"></div></div>
-        <div class="spot__glow"></div>
-        <canvas aria-hidden="true"></canvas>
+      <div class="stage trip" data-trip data-items="[{&quot;img&quot;: &quot;--i-f-model-grey&quot;, &quot;name&quot;: &quot;Жилет з рукавами, графіт&quot;, &quot;note&quot;: &quot;натуральне хутро&quot;, &quot;price&quot;: &quot;&quot;, &quot;pos&quot;: &quot;50% 22%&quot;}, {&quot;img&quot;: &quot;--i-f-stripe&quot;, &quot;name&quot;: &quot;Шуба у смужку&quot;, &quot;note&quot;: &quot;натуральне хутро&quot;, &quot;price&quot;: &quot;&quot;, &quot;pos&quot;: &quot;50% 30%&quot;}, {&quot;img&quot;: &quot;--i-f-model-brown&quot;, &quot;name&quot;: &quot;Жилет з рукавами, капучино&quot;, &quot;note&quot;: &quot;натуральне хутро&quot;, &quot;price&quot;: &quot;&quot;, &quot;pos&quot;: &quot;50% 18%&quot;}, {&quot;img&quot;: &quot;--i-f-silver&quot;, &quot;name&quot;: &quot;Куртка з хутром&quot;, &quot;note&quot;: &quot;сріблясте хутро, стьобані рукави&quot;, &quot;price&quot;: &quot;&quot;, &quot;pos&quot;: &quot;50% 35%&quot;}]">
+        <div class="trip__row"><button class="trip__p" type="button" aria-label="Жилет з рукавами, графіт"><i style="background-image:var(--i-f-model-grey);background-position:50% 22%"></i><span>Графіт</span></button><button class="trip__p" type="button" aria-label="Шуба у смужку"><i style="background-image:var(--i-f-stripe);background-position:50% 30%"></i><span>Смужка</span></button><button class="trip__p" type="button" aria-label="Жилет з рукавами, капучино"><i style="background-image:var(--i-f-model-brown);background-position:50% 18%"></i><span>Капучино</span></button><button class="trip__p" type="button" aria-label="Куртка з хутром"><i style="background-image:var(--i-f-silver);background-position:50% 35%"></i><span>Срібло</span></button></div>
         <div class="cap"><b data-name></b><span data-note></span><button class="buy" type="button" data-order="">Замовити</button></div>
       </div>
       <div class="feat__text">
-        <p class="eyebrow">Нове</p>
-        <h2 class="h2" data-reveal>Зараз у <span class="u">бутику</span></h2>
-        <p>Куртки з екошкіри, шовкові сукні, боді й сукні на літо. Світло йде за пальцем і показує річ. Розміри 42–52 залежно від моделі.</p>
-        <div class="actions"><a class="btn btn--line" href="#collection">Уся колекція</a></div>
+        <p class="eyebrow">Winter season</p>
+        <h2 class="h2" data-reveal>Хутро, яке <span class="u">гріє</span></h2>
+        <p>Жилети з рукавами, шуби в смужку, півшубки й тедді. Хутро треба відчути рукою, тому приходьте приміряти на Ринкову, 10. Або замовляйте, надішлемо в будь-яке місто.</p>
+        <ul class="pricelist">
+          <li data-reveal><div><strong>Хутряні жилети</strong><small>з рукавами й без, кілька кольорів</small></div><em>за запитом</em><button class="btn btn--gold btn--sm" type="button" data-order="Хутряний жилет" data-price="">Замовити</button></li>
+          <li data-reveal><div><strong>Шуби й півшубки</strong><small>натуральне хутро</small></div><em>за запитом</em><button class="btn btn--gold btn--sm" type="button" data-order="Шуба з натурального хутра" data-price="">Замовити</button></li>
+          <li data-reveal><div><strong>Шубка з кролика</strong><small>натуральне хутро, чорна</small></div><em>2480 грн</em><button class="btn btn--gold btn--sm" type="button" data-order="Шубка з кролика" data-price="2480 грн">Замовити</button></li>
+          <li data-reveal><div><strong>Шуба тедді</strong><small><span class="sw" aria-hidden="true"><i style="background-image:var(--i-sw-black)"></i><i style="background-image:var(--i-sw-blue)"></i><i style="background-image:var(--i-sw-green)"></i></span> чорна, блакитна, зелена</small></div><em>1980 грн</em><button class="btn btn--gold btn--sm" type="button" data-order="Шуба тедді" data-price="1980 грн">Замовити</button></li>
+        </ul>
       </div>
     </div>
+    <div class="grid grid--furs">
+        <article class="card" data-reveal style="--delay:0.00s">
+          <button class="card__media" type="button" data-order="Жилет з рукавами, капучино" data-price="" aria-label="Замовити: Жилет з рукавами, капучино"><i style="background-image:var(--i-f-model-brown);background-position:50% 18%"></i></button>
+          <div class="card__meta"><h3><span>Жилет з рукавами, капучино</span></h3><p>натуральне хутро</p>
+            <div class="card__buy"><span class="price price--ask">Ціна за запитом</span><button class="btn btn--line btn--sm" type="button" data-order="Жилет з рукавами, капучино" data-price="">Замовити</button></div></div>
+        </article>
+        <article class="card" data-reveal style="--delay:0.07s">
+          <button class="card__media" type="button" data-order="Жилет з рукавами, графіт" data-price="" aria-label="Замовити: Жилет з рукавами, графіт"><i style="background-image:var(--i-f-model-grey);background-position:50% 22%"></i></button>
+          <div class="card__meta"><h3><span>Жилет з рукавами, графіт</span></h3><p>натуральне хутро</p>
+            <div class="card__buy"><span class="price price--ask">Ціна за запитом</span><button class="btn btn--line btn--sm" type="button" data-order="Жилет з рукавами, графіт" data-price="">Замовити</button></div></div>
+        </article>
+        <article class="card" data-reveal style="--delay:0.14s">
+          <button class="card__media" type="button" data-order="Шуба у смужку" data-price="" aria-label="Замовити: Шуба у смужку"><i style="background-image:var(--i-f-stripe);background-position:50% 30%"></i></button>
+          <div class="card__meta"><h3><span>Шуба у смужку</span></h3><p>натуральне хутро</p>
+            <div class="card__buy"><span class="price price--ask">Ціна за запитом</span><button class="btn btn--line btn--sm" type="button" data-order="Шуба у смужку" data-price="">Замовити</button></div></div>
+        </article>
+        <article class="card" data-reveal style="--delay:0.00s">
+          <button class="card__media" type="button" data-order="Куртка з хутром" data-price="" aria-label="Замовити: Куртка з хутром"><i style="background-image:var(--i-f-silver);background-position:50% 35%"></i></button>
+          <div class="card__meta"><h3><span>Куртка з хутром</span></h3><p>сріблясте хутро, стьобані рукави</p>
+            <div class="card__buy"><span class="price price--ask">Ціна за запитом</span><button class="btn btn--line btn--sm" type="button" data-order="Куртка з хутром" data-price="">Замовити</button></div></div>
+        </article>
+        <article class="card" data-reveal style="--delay:0.07s">
+          <button class="card__media" type="button" data-order="Хутряний бомбер" data-price="" aria-label="Замовити: Хутряний бомбер"><i style="background-image:var(--i-f-beige);background-position:center"></i></button>
+          <div class="card__meta"><h3><span>Хутряний бомбер</span></h3><p>бежевий</p>
+            <div class="card__buy"><span class="price price--ask">Ціна за запитом</span><button class="btn btn--line btn--sm" type="button" data-order="Хутряний бомбер" data-price="">Замовити</button></div></div>
+        </article>
+        <article class="card" data-reveal style="--delay:0.14s">
+          <button class="card__media" type="button" data-order="Півшубок" data-price="" aria-label="Замовити: Півшубок"><i style="background-image:var(--i-f-fox);background-position:center"></i></button>
+          <div class="card__meta"><h3><span>Півшубок</span></h3><p>натуральне хутро, коричневий</p>
+            <div class="card__buy"><span class="price price--ask">Ціна за запитом</span><button class="btn btn--line btn--sm" type="button" data-order="Півшубок" data-price="">Замовити</button></div></div>
+        </article>
+    </div>
+    <p class="winter__note">Моделі хутра змінюються щосезону. Напишіть нам, і ми підкажемо, що є зараз і скільки коштує.</p>
   </section>
 
   <div class="floor">
@@ -642,57 +678,21 @@ body::before { content: ""; position: fixed; left: 0; right: 0; top: 0; height: 
     </section>
   </div>
 
-  <section class="feat wrap winter" id="winter">
+  <section class="feat feat--flip wrap" id="new">
     <div class="feat__grid">
-      <div class="stage trip" data-trip data-items="[{&quot;img&quot;: &quot;--i-f-model-grey&quot;, &quot;name&quot;: &quot;Жилет з рукавами, графіт&quot;, &quot;note&quot;: &quot;натуральне хутро&quot;, &quot;price&quot;: &quot;&quot;, &quot;pos&quot;: &quot;50% 22%&quot;}, {&quot;img&quot;: &quot;--i-f-stripe&quot;, &quot;name&quot;: &quot;Шуба у смужку&quot;, &quot;note&quot;: &quot;натуральне хутро&quot;, &quot;price&quot;: &quot;&quot;, &quot;pos&quot;: &quot;50% 30%&quot;}, {&quot;img&quot;: &quot;--i-f-model-brown&quot;, &quot;name&quot;: &quot;Жилет з рукавами, капучино&quot;, &quot;note&quot;: &quot;натуральне хутро&quot;, &quot;price&quot;: &quot;&quot;, &quot;pos&quot;: &quot;50% 18%&quot;}, {&quot;img&quot;: &quot;--i-f-silver&quot;, &quot;name&quot;: &quot;Куртка з хутром&quot;, &quot;note&quot;: &quot;сріблясте хутро, стьобані рукави&quot;, &quot;price&quot;: &quot;&quot;, &quot;pos&quot;: &quot;50% 35%&quot;}]">
-        <div class="trip__row"><button class="trip__p" type="button" aria-label="Жилет з рукавами, графіт"><i style="background-image:var(--i-f-model-grey);background-position:50% 22%"></i><span>Графіт</span></button><button class="trip__p" type="button" aria-label="Шуба у смужку"><i style="background-image:var(--i-f-stripe);background-position:50% 30%"></i><span>Смужка</span></button><button class="trip__p" type="button" aria-label="Жилет з рукавами, капучино"><i style="background-image:var(--i-f-model-brown);background-position:50% 18%"></i><span>Капучино</span></button><button class="trip__p" type="button" aria-label="Куртка з хутром"><i style="background-image:var(--i-f-silver);background-position:50% 35%"></i><span>Срібло</span></button></div>
+      <div class="stage spot" data-spot data-items="[{&quot;img&quot;: &quot;--i-jacket&quot;, &quot;name&quot;: &quot;Куртка з екошкіри&quot;, &quot;note&quot;: &quot;чорна&quot;, &quot;price&quot;: &quot;1280 грн&quot;, &quot;pos&quot;: &quot;50% 35%&quot;}, {&quot;img&quot;: &quot;--i-dress-white&quot;, &quot;name&quot;: &quot;Сукня шовкова&quot;, &quot;note&quot;: &quot;біла, з розрізом&quot;, &quot;price&quot;: &quot;1280 грн&quot;, &quot;pos&quot;: &quot;50% 30%&quot;}, {&quot;img&quot;: &quot;--i-bodysuit&quot;, &quot;name&quot;: &quot;Боді з екошкіри&quot;, &quot;note&quot;: &quot;чорне&quot;, &quot;price&quot;: &quot;&quot;, &quot;pos&quot;: &quot;50% 30%&quot;}, {&quot;img&quot;: &quot;--i-dress-green&quot;, &quot;name&quot;: &quot;Сукня з воланами&quot;, &quot;note&quot;: &quot;зелена&quot;, &quot;price&quot;: &quot;980 грн&quot;, &quot;pos&quot;: &quot;50% 20%&quot;}]">
+        <div class="spot__scene"><div style="background-image:var(--i-jacket);background-position:50% 35%"></div><div style="background-image:var(--i-dress-white);background-position:50% 30%"></div><div style="background-image:var(--i-bodysuit);background-position:50% 30%"></div><div style="background-image:var(--i-dress-green);background-position:50% 20%"></div></div>
+        <div class="spot__glow"></div>
+        <canvas aria-hidden="true"></canvas>
         <div class="cap"><b data-name></b><span data-note></span><button class="buy" type="button" data-order="">Замовити</button></div>
       </div>
       <div class="feat__text">
-        <p class="eyebrow">Winter season</p>
-        <h2 class="h2" data-reveal>Хутро, яке <span class="u">гріє</span></h2>
-        <p>Жилети з рукавами, шуби в смужку, півшубки й тедді. Хутро треба відчути рукою, тому приходьте приміряти на Ринкову, 10. Або замовляйте, надішлемо в будь-яке місто.</p>
-        <ul class="pricelist">
-          <li data-reveal><div><strong>Хутряні жилети</strong><small>з рукавами й без, кілька кольорів</small></div><em>за запитом</em><button class="btn btn--gold btn--sm" type="button" data-order="Хутряний жилет" data-price="">Замовити</button></li>
-          <li data-reveal><div><strong>Шуби й півшубки</strong><small>натуральне хутро</small></div><em>за запитом</em><button class="btn btn--gold btn--sm" type="button" data-order="Шуба з натурального хутра" data-price="">Замовити</button></li>
-          <li data-reveal><div><strong>Шубка з кролика</strong><small>натуральне хутро, чорна</small></div><em>2480 грн</em><button class="btn btn--gold btn--sm" type="button" data-order="Шубка з кролика" data-price="2480 грн">Замовити</button></li>
-          <li data-reveal><div><strong>Шуба тедді</strong><small><span class="sw" aria-hidden="true"><i style="background-image:var(--i-sw-black)"></i><i style="background-image:var(--i-sw-blue)"></i><i style="background-image:var(--i-sw-green)"></i></span> чорна, блакитна, зелена</small></div><em>1980 грн</em><button class="btn btn--gold btn--sm" type="button" data-order="Шуба тедді" data-price="1980 грн">Замовити</button></li>
-        </ul>
+        <p class="eyebrow">Нове</p>
+        <h2 class="h2" data-reveal>Зараз у <span class="u">бутику</span></h2>
+        <p>Куртки з екошкіри, шовкові сукні, боді й сукні на літо. Світло йде за пальцем і показує річ. Розміри 42–52 залежно від моделі.</p>
+        <div class="actions"><a class="btn btn--line" href="#collection">Уся колекція</a></div>
       </div>
     </div>
-    <div class="grid grid--furs">
-        <article class="card" data-reveal style="--delay:0.00s">
-          <button class="card__media" type="button" data-order="Жилет з рукавами, капучино" data-price="" aria-label="Замовити: Жилет з рукавами, капучино"><i style="background-image:var(--i-f-model-brown);background-position:50% 18%"></i></button>
-          <div class="card__meta"><h3><span>Жилет з рукавами, капучино</span></h3><p>натуральне хутро</p>
-            <div class="card__buy"><span class="price price--ask">Ціна за запитом</span><button class="btn btn--line btn--sm" type="button" data-order="Жилет з рукавами, капучино" data-price="">Замовити</button></div></div>
-        </article>
-        <article class="card" data-reveal style="--delay:0.07s">
-          <button class="card__media" type="button" data-order="Жилет з рукавами, графіт" data-price="" aria-label="Замовити: Жилет з рукавами, графіт"><i style="background-image:var(--i-f-model-grey);background-position:50% 22%"></i></button>
-          <div class="card__meta"><h3><span>Жилет з рукавами, графіт</span></h3><p>натуральне хутро</p>
-            <div class="card__buy"><span class="price price--ask">Ціна за запитом</span><button class="btn btn--line btn--sm" type="button" data-order="Жилет з рукавами, графіт" data-price="">Замовити</button></div></div>
-        </article>
-        <article class="card" data-reveal style="--delay:0.14s">
-          <button class="card__media" type="button" data-order="Шуба у смужку" data-price="" aria-label="Замовити: Шуба у смужку"><i style="background-image:var(--i-f-stripe);background-position:50% 30%"></i></button>
-          <div class="card__meta"><h3><span>Шуба у смужку</span></h3><p>натуральне хутро</p>
-            <div class="card__buy"><span class="price price--ask">Ціна за запитом</span><button class="btn btn--line btn--sm" type="button" data-order="Шуба у смужку" data-price="">Замовити</button></div></div>
-        </article>
-        <article class="card" data-reveal style="--delay:0.00s">
-          <button class="card__media" type="button" data-order="Куртка з хутром" data-price="" aria-label="Замовити: Куртка з хутром"><i style="background-image:var(--i-f-silver);background-position:50% 35%"></i></button>
-          <div class="card__meta"><h3><span>Куртка з хутром</span></h3><p>сріблясте хутро, стьобані рукави</p>
-            <div class="card__buy"><span class="price price--ask">Ціна за запитом</span><button class="btn btn--line btn--sm" type="button" data-order="Куртка з хутром" data-price="">Замовити</button></div></div>
-        </article>
-        <article class="card" data-reveal style="--delay:0.07s">
-          <button class="card__media" type="button" data-order="Хутряний бомбер" data-price="" aria-label="Замовити: Хутряний бомбер"><i style="background-image:var(--i-f-beige);background-position:center"></i></button>
-          <div class="card__meta"><h3><span>Хутряний бомбер</span></h3><p>бежевий</p>
-            <div class="card__buy"><span class="price price--ask">Ціна за запитом</span><button class="btn btn--line btn--sm" type="button" data-order="Хутряний бомбер" data-price="">Замовити</button></div></div>
-        </article>
-        <article class="card" data-reveal style="--delay:0.14s">
-          <button class="card__media" type="button" data-order="Півшубок" data-price="" aria-label="Замовити: Півшубок"><i style="background-image:var(--i-f-fox);background-position:center"></i></button>
-          <div class="card__meta"><h3><span>Півшубок</span></h3><p>натуральне хутро, коричневий</p>
-            <div class="card__buy"><span class="price price--ask">Ціна за запитом</span><button class="btn btn--line btn--sm" type="button" data-order="Півшубок" data-price="">Замовити</button></div></div>
-        </article>
-    </div>
-    <p class="winter__note">Моделі хутра змінюються щосезону. Напишіть нам, і ми підкажемо, що є зараз і скільки коштує.</p>
   </section>
 
   <section class="section wrap" id="stores">

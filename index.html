@@ -164,6 +164,8 @@ body::before { content: ""; position: fixed; left: 0; right: 0; top: 0; height: 
 .top__row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 60px; }
 .brand { display: inline-flex; align-items: baseline; gap: .7rem; text-decoration: none; }
 .brand__mark { padding: .22em .95em .2em 1.05em; background: var(--stroke) center / 100% 100% no-repeat; color: var(--ink); font: 400 1.25rem/1 var(--f-display); letter-spacing: .2em; }
+.pin { width: 1.05em; height: 1.05em; margin-right: .4em; vertical-align: -.16em; fill: none; stroke: var(--gold); stroke-width: 1.500; }
+.maplink { text-decoration: underline; text-decoration-color: var(--hair); text-underline-offset: .28em; }
 .brand__sub { font-size: .7rem; letter-spacing: .32em; text-transform: uppercase; color: var(--gold); }
 .nav { display: flex; align-items: center; gap: clamp(1rem, 2.6vw, 2.2rem); }
 .nav a { font-size: .78rem; letter-spacing: .2em; text-transform: uppercase; text-decoration: none; color: var(--mute); transition: color .3s; }
@@ -427,7 +429,9 @@ body::before { content: ""; position: fixed; left: 0; right: 0; top: 0; height: 
   .hero .facts { margin-top: .5rem; width: 100%; }
 }
 @media (max-width: 760px) {
-  .nav a, .brand__sub, .nav .btn { display: none; }
+  .nav a, .nav .btn { display: none; }
+  .brand { gap: .55rem; }
+  .brand__sub { font-size: .62rem; letter-spacing: .28em; }
   .top__row { justify-content: center; }
   .grid, .grid--furs, .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tile { aspect-ratio: 1 / 1.12; }
@@ -487,7 +491,7 @@ body::before { content: ""; position: fixed; left: 0; right: 0; top: 0; height: 
       </div>
       <dl class="facts">
         <div><dt>Працюємо</dt><dd>9:00 – 20:30</dd></div>
-        <div><dt>Магазин</dt><dd>Коломия, вул. Ринкова, 10</dd></div>
+        <div><dt>Магазин</dt><dd><a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=%D0%9A%D0%BE%D0%BB%D0%BE%D0%BC%D0%B8%D1%8F%2C+%D0%B2%D1%83%D0%BB%D0%B8%D1%86%D1%8F+%D0%A0%D0%B8%D0%BD%D0%BA%D0%BE%D0%B2%D0%B0+10" target="_blank" rel="noopener" aria-label="Коломия, вул. Ринкова, 10. Відкрити на карті"><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.800-6.500 11-6.500 11z"/><circle cx="12" cy="10" r="2.300"/></svg>Коломия, вул. Ринкова, 10</a></dd></div>
         <div><dt>Доставка</dt><dd>По всій Україні</dd></div>
       </dl>
     </div>
@@ -704,7 +708,7 @@ body::before { content: ""; position: fixed; left: 0; right: 0; top: 0; height: 
         <p>Усе, що бачите на сайті, можна приміряти в магазині. Працюємо з 9:00 до 20:30.</p>
         <div class="addr">
           <div><strong>вул. Ринкова, 10</strong><small>Коломия · 9:00 – 20:30</small></div>
-          <a href="https://www.google.com/maps/search/?api=1&amp;query=%D0%9A%D0%BE%D0%BB%D0%BE%D0%BC%D0%B8%D1%8F%2C+%D0%B2%D1%83%D0%BB%D0%B8%D1%86%D1%8F+%D0%A0%D0%B8%D0%BD%D0%BA%D0%BE%D0%B2%D0%B0+10" target="_blank" rel="noopener">Маршрут ↗</a>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=%D0%9A%D0%BE%D0%BB%D0%BE%D0%BC%D0%B8%D1%8F%2C+%D0%B2%D1%83%D0%BB%D0%B8%D1%86%D1%8F+%D0%A0%D0%B8%D0%BD%D0%BA%D0%BE%D0%B2%D0%B0+10" target="_blank" rel="noopener"><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.800-6.500 11-6.500 11z"/><circle cx="12" cy="10" r="2.300"/></svg>Маршрут ↗</a>
         </div>
         <div class="actions">
           <button class="btn btn--gold" type="button" data-order="">Замовити</button>

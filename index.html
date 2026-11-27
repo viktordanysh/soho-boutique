@@ -85,22 +85,21 @@ button { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 3px; }
 
 /* ---------- the gold frame around the whole window ---------- */
-.frame, .frame::after {
-  position: fixed;
-  inset: calc(var(--rim) - 1px);
-  border-radius: var(--fr);
-  pointer-events: none;
-}
+/* sized to the large viewport (lvh), so it stays put while the phone browser hides and shows its bars during a swipe */
+.frame, .frame::after { border-radius: var(--fr); pointer-events: none; }
 .frame {
-  z-index: 60;
-  border: 1px solid rgba(240, 216, 150, .24);
-  box-shadow: 0 0 0 40px var(--ink), 0 0 7px rgba(206, 168, 84, .14), inset 0 0 9px rgba(206, 168, 84, .08);
+  position: fixed; z-index: 60;
+  left: calc(var(--rim) - 1px); right: calc(var(--rim) - 1px); top: calc(var(--rim) - 1px);
+  height: calc(100vh - var(--rim) * 2 + 2px);
+  height: calc(100lvh - var(--rim) * 2 + 2px);
+  border: 1px solid rgba(240, 216, 150, .5);
+  box-shadow: 0 0 0 60px var(--ink), 0 0 6px rgba(240, 216, 150, .35), 0 0 22px rgba(206, 168, 84, .22), inset 0 0 6px rgba(240, 216, 150, .2), inset 0 0 34px rgba(206, 168, 84, .14);
 }
 .frame::after {
   content: "";
-  inset: -1px;
+  position: absolute; inset: -1px;
   padding: 1px;
-  background: conic-gradient(from var(--turn), transparent 0 84%, rgba(255, 246, 214, .5) 93%, transparent 100%);
+  background: conic-gradient(from var(--turn), transparent 0 84%, rgba(255, 246, 214, .6) 93%, transparent 100%);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
@@ -412,7 +411,7 @@ body::before { content: ""; position: fixed; left: 0; right: 0; top: 0; height: 
   .hero .facts { margin-top: .5rem; width: 100%; }
 }
 @media (max-width: 760px) {
-  :root { --fr: min(44px, calc(22px + var(--st))); }
+  :root { --fr: 46px; }
   .nav a, .brand__sub, .nav .btn { display: none; }
   .top__row { justify-content: center; }
   .grid, .grid--furs, .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }

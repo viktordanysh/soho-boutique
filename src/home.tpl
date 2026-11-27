@@ -41,9 +41,9 @@
   --f-display: "Forum", "Palatino Linotype", Palatino, Georgia, serif;
   --f-body: "Jost", "Century Gothic", "Segoe UI", system-ui, sans-serif;
   --ease: cubic-bezier(.2, .7, .2, 1);
-  --rim: 7px;
+  --rim: 0px;
   --st: env(safe-area-inset-top, 0px);
-  --fr: 24px;
+  --fr: 0px;
   --gl: max(20px, env(safe-area-inset-left, 0px));
   --gr: max(20px, env(safe-area-inset-right, 0px));
 {{IMAGES}}
@@ -73,26 +73,30 @@ ol, ul { list-style: none; }
 button { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 3px; }
 
-/* ---------- the gold frame around the whole window ---------- */
-.frame, .frame::after { border-radius: var(--fr); pointer-events: none; }
+/* ---------- gold glow along the edges of the screen: no line, no corners ---------- */
+/* the layer is taller than the window on purpose: the glow runs past the top edge towards the clock, and fades out before the bottom */
 .frame {
-  position: fixed; z-index: 60; inset: calc(var(--rim) - 1px);
-  border: 1px solid rgba(240, 216, 150, .5);
-  box-shadow: 0 0 0 60px var(--ink), 0 0 6px rgba(240, 216, 150, .35), 0 0 22px rgba(206, 168, 84, .22), inset 0 0 6px rgba(240, 216, 150, .2), inset 0 0 34px rgba(206, 168, 84, .14);
+  --g1: rgba(240, 216, 150, .40); --g2: rgba(206, 168, 84, .13); --gw: 38px;
+  --sides: linear-gradient(90deg, var(--g1) 0, var(--g2) calc(var(--gw) * .3), transparent var(--gw), transparent calc(100% - var(--gw)), var(--g2) calc(100% - var(--gw) * .3), var(--g1) 100%);
+  position: fixed; z-index: 60; left: 0; right: 0; top: -200px; bottom: -200px; pointer-events: none;
+  background: var(--sides);
+  -webkit-mask-image: linear-gradient(180deg, #000 0, #000 calc(100% - 460px), transparent calc(100% - 215px));
+  mask-image: linear-gradient(180deg, #000 0, #000 calc(100% - 460px), transparent calc(100% - 215px));
 }
-.frame::after {
-  content: "";
-  position: absolute; inset: -1px;
-  padding: 1px;
-  background: conic-gradient(from var(--turn), transparent 0 84%, rgba(255, 246, 214, .6) 93%, transparent 100%);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  animation: travel 14s linear infinite;
+/* 2: halo, the glow also comes down from the top edge */
+[data-glow="2"] .frame { background: radial-gradient(130% 90px at 50% 200px, rgba(240, 216, 150, .34), transparent 100%), linear-gradient(180deg, rgba(240, 216, 150, .30) 0, rgba(206, 168, 84, .16) 200px, transparent 262px), var(--sides); }
+/* 3: breathing */
+[data-glow="3"] .frame { --gw: 46px; animation: glow-breathe 4.5s ease-in-out infinite alternate; }
+@keyframes glow-breathe { from { opacity: .45; } to { opacity: 1; } }
+/* 4: a light runs down both edges */
+[data-glow="4"] .frame { --g1: rgba(240, 216, 150, .26); }
+[data-glow="4"] .frame::after {
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(60px 190px at 0 50%, rgba(255, 240, 200, .75), transparent 100%) 0 0 / 100% 60% no-repeat, radial-gradient(60px 190px at 100% 50%, rgba(255, 240, 200, .75), transparent 100%) 0 0 / 100% 60% no-repeat;
+  animation: glow-run 7s linear infinite;
 }
-/* the frame runs along the edge of the screen; inside it, the zone with the clock and battery stays solid so the page never shows through */
-body::before { content: ""; position: fixed; left: 0; right: 0; top: 0; height: calc(var(--rim) + var(--st)); z-index: 21; background: var(--ink); pointer-events: none; }
-@keyframes travel { to { --turn: 360deg; } }
+@keyframes glow-run { from { background-position: 0 -80%, 0 240%; } to { background-position: 0 240%, 0 -80%; } }
+body::before { content: ""; position: fixed; left: 0; right: 0; top: 0; height: var(--st); z-index: 21; background: var(--ink); pointer-events: none; }
 
 .wrap { width: 100%; max-width: 1200px; margin-inline: auto; padding-left: var(--gl); padding-right: var(--gr); }
 .eyebrow { font-size: .76rem; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); }
@@ -396,7 +400,6 @@ body::before { content: ""; position: fixed; left: 0; right: 0; top: 0; height: 
   .hero .facts { margin-top: .5rem; width: 100%; }
 }
 @media (max-width: 760px) {
-  :root { --fr: 46px; }
   .nav a, .brand__sub, .nav .btn { display: none; }
   .top__row { justify-content: center; }
   .grid, .grid--furs, .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -417,6 +420,7 @@ body::before { content: ""; position: fixed; left: 0; right: 0; top: 0; height: 
 </style>
 </head>
 <body>
+<script>(function(){var g=(location.search.match(/[?&]g=([1-4])/)||[])[1];if(g)document.documentElement.setAttribute("data-glow",g);})();</script>
 <div class="frame" aria-hidden="true"></div>
 <div class="page" id="page">
 

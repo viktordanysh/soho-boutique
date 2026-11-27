@@ -7,6 +7,16 @@
 <meta name="robots" content="noindex">
 <meta name="description" content="SOHO boutique — жіночий одяг у Коломиї. Костюми, сукні, тренчі, корсети, купальники, хутро. Доставка по всій Україні.">
 <meta name="theme-color" content="#0c0a07">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/icon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="SOHO">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SOHO boutique · Коломия">
+<meta property="og:description" content="Жіночий одяг: костюми, сукні, тренчі, корсети, хутро. Ринкова, 10. Доставка по всій Україні.">
+<meta property="og:image" content="https://soho-boutique.vercel.app/assets/og.jpg">
+<meta property="og:url" content="https://soho-boutique.vercel.app/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Forum&family=Jost:wght@300;400;500&display=swap">

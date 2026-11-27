@@ -67,23 +67,21 @@ button { font: inherit; color: inherit; }
 }
 .frame {
   z-index: 60;
-  border: 1px solid rgba(240, 216, 150, .6);
-  box-shadow: 0 0 0 40px var(--ink), 0 0 16px rgba(206, 168, 84, .65), inset 0 0 18px rgba(206, 168, 84, .38), inset 0 0 2px rgba(255, 244, 205, .8);
-  animation: breathe 5s ease-in-out infinite alternate;
+  border: 1px solid rgba(240, 216, 150, .24);
+  box-shadow: 0 0 0 40px var(--ink), 0 0 7px rgba(206, 168, 84, .14), inset 0 0 9px rgba(206, 168, 84, .08);
 }
 .frame::after {
   content: "";
   inset: -1px;
-  padding: 2px;
-  background: conic-gradient(from var(--turn), transparent 0 78%, rgba(255, 246, 214, .95) 90%, transparent 100%);
+  padding: 1px;
+  background: conic-gradient(from var(--turn), transparent 0 84%, rgba(255, 246, 214, .5) 93%, transparent 100%);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  animation: travel 9s linear infinite;
+  animation: travel 14s linear infinite;
 }
 /* the frame runs along the edge of the screen; inside it, the zone with the clock and battery stays solid so the page never shows through */
 body::before { content: ""; position: fixed; left: 0; right: 0; top: 0; height: calc(var(--rim) + var(--st)); z-index: 21; background: var(--ink); pointer-events: none; }
-@keyframes breathe { from { filter: brightness(.85); } to { filter: brightness(1.2); } }
 @keyframes travel { to { --turn: 360deg; } }
 
 .wrap { width: 100%; max-width: 1200px; margin-inline: auto; padding-left: var(--gl); padding-right: var(--gr); }
@@ -388,7 +386,7 @@ body::before { content: ""; position: fixed; left: 0; right: 0; top: 0; height: 
   .hero .facts { margin-top: .5rem; width: 100%; }
 }
 @media (max-width: 760px) {
-  :root { --fr: 44px; }
+  :root { --fr: min(44px, calc(22px + var(--st))); }
   .nav a, .brand__sub, .nav .btn { display: none; }
   .top__row { justify-content: center; }
   .grid, .grid--furs, .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
